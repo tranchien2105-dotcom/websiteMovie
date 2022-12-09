@@ -9,4 +9,5 @@ class Episode extends Model
 {
     use HasFactory;
     public $table = "episode";
+    protected $primaryKey = 'episode_id';
 }

@@ -28,10 +28,18 @@
                                     Cam
                                     @elseif ($movies->movie_resolution == 4)
                                     FullHD
+                                    @elseif ($movies->movie_resolution == 5)
+                                    Trailer
                                     @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movies->movie_subtitle == 1)
                                     Phụ đề
+                                    @if ($movies->movie_season != 0)
+                                    - Season {{$movies->movie_season}}
+                                    @endif
                                     @else
                                     Thuyết minh
+                                    @if ($movies->movie_season != 0)
+                                    - Season {{$movies->movie_season}}
+                                    @endif
                                     @endif</span>
                                 <div class="icon_overlay"></div>
                                 <div class="halim-post-title-box">
@@ -73,10 +81,18 @@
                                 Cam
                                 @elseif ($cate->movie_resolution == 4)
                                 FullHD
+                                @elseif ($movies->movie_resolution == 5)
+                                Trailer
                                 @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($cate->movie_subtitle == 1)
                                 Phụ đề
+                                @if ($cate->movie_season != 0)
+                                - Season {{$cate->movie_season}}
+                                @endif
                                 @else
                                 Thuyết minh
+                                @if ($cate->movie_season != 0)
+                                - Season {{$cate->movie_season}}
+                                @endif
                                 @endif</span>
                             <div class="icon_overlay"></div>
                             <div class="halim-post-title-box">

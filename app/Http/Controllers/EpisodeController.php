@@ -2,7 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Genre;
+use App\Models\Episode;
+use App\Models\Movie;
 use Illuminate\Http\Request;
 
 class EpisodeController extends Controller
@@ -14,7 +15,6 @@ class EpisodeController extends Controller
      */
     public function index()
     {
-        //
     }
 
     /**
@@ -24,9 +24,10 @@ class EpisodeController extends Controller
      */
     public function create()
     {
-        $listGenre = Genre::all();
-        return view('admin.genre.create', [
-            'listGenre' => $listGenre,
+        $listMovie = Movie::orderBy('created_at', 'DESC')
+            ->pluck('movie_title', 'movie_id');
+        return view('admin.episode.create', [
+            'listMovie' => $listMovie,
         ]);
     }
 
@@ -39,13 +40,12 @@ class EpisodeController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
-        $genre = [
-            'genre_title' => $data['title'],
-            'genre_description' => $data['description'],
-            'genre_status'   => $data['status'],
-            'genre_slug'   => $data['slug'],
+        $episode = [
+            'episode_link' => $data['link'],
+            'movie_id'     => $data['movie_id'],
+            'episode'      => $data['episode'],
         ];
-        Genre::insert($genre);
+        Episode::insert($episode);
         return redirect()->back();
     }
 
@@ -68,12 +68,6 @@ class EpisodeController extends Controller
      */
     public function edit($id)
     {
-        $listGenre = Genre::all();
-        $genre = Genre::where('genre_id', $id)->first();
-        return view('admin.genre.create', [
-            'listGenre' => $listGenre,
-            'genre' => $genre,
-        ]);
     }
 
     /**
@@ -85,15 +79,6 @@ class EpisodeController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $data = $request->all();
-        $genre = [
-            'genre_title' => $data['title'],
-            'genre_description' => $data['description'],
-            'genre_status'   => $data['status'],
-            'genre_slug'   => $data['slug'],
-        ];
-        Genre::where('genre_id', $id)->update($genre);
-        return redirect()->back();
     }
 
     /**
@@ -104,7 +89,16 @@ class EpisodeController extends Controller
      */
     public function destroy($id)
     {
-        Genre::where('genre_id', $id)->delete();
-        return redirect()->back();
+    }
+
+    public function selectEpisode()
+    {
+        $id = $_GET['id'];
+        $getMovie = Movie::where('movie_id', $id)->first();
+        $htmlOutput = ' <option value=""> --- Chọn tập phim --- </option>';
+        for ($i = 1; $i <= $getMovie->sotap; $i++) {
+            $htmlOutput .= '<option value="' . $i . '"> ' . $i . ' </option>';
+        }
+        echo $htmlOutput;
     }
 }

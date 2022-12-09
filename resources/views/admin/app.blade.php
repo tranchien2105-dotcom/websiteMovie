@@ -100,6 +100,22 @@
             });
         </script>
         <script>
+            $('.select-movie').change(function() {
+                var id = $(this).val();
+                $.ajax({
+                    url: "{{route('selectEpisode')}}",
+                    method: "GET",
+                    data: {
+                        id: id,
+                    },
+                    success: function(data) {
+                        $('#show_movie').html(data);
+                    }
+                })
+            })
+        </script>
+
+        <script>
             $('.select-year').change(function() {
                 let year = $(this).find(':selected').val();
                 let idMovie = $(this).attr('id');
@@ -114,6 +130,24 @@
                     },
                     success: function(data) {
                         alert("Thay đổi năm " + year + " thành công");
+                        location.reload();
+                    }
+                })
+            })
+            $('.select-season').change(function() {
+                let season = $(this).find(':selected').val();
+                let idMovie = $(this).attr('id');
+                let _token = $('input[name="_token"]').val();
+                $.ajax({
+                    url: "{{route('updateSeasonMovie')}}",
+                    method: "POST",
+                    data: {
+                        season: season,
+                        idMovie: idMovie,
+                        _token: _token,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi season: " + season + " thành công");
                         location.reload();
                     }
                 })

@@ -34,10 +34,18 @@
                                 Cam
                                 @elseif ($movie->movie_resolution == 4)
                                 FullHD
+                                @elseif ($movie->movie_resolution == 5)
+                                Trailer
                                 @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movie->movie_subtitle == 1)
                                 Phụ đề
+                                @if ($movie->movie_season != 0)
+                                - Season {{$movie->movie_season}}
+                                @endif
                                 @else
                                 Thuyết minh
+                                @if ($movie->movie_season != 0)
+                                - Season {{$movie->movie_season}}
+                                @endif
                                 @endif</span>
                             <div class="icon_overlay"></div>
                             <div class="halim-post-title-box">

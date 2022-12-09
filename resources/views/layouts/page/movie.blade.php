@@ -5,7 +5,12 @@
         <div class="panel-heading">
             <div class="row">
                 <div class="col-xs-6">
-                    <div class="yoast_breadcrumb hidden-xs"><span><span><a href="danhmuc.php">Phim hay</a> » <span><a href="danhmuc.php">Mỹ</a> » <span class="breadcrumb_last" aria-current="page">GÓA PHỤ ĐEN</span></span></span></span></div>
+                    <div class="yoast_breadcrumb hidden-xs"><span><span><a href="{{route('category',$getMovie->category->category_slug)}}">{{$getMovie->category->category_title}}</a> »
+                                <span><a href="{{route('category',$getMovie->category->category_slug)}}">{{$getMovie->country->country_title}}</a> »
+                                    @foreach($getMovie->movie_genre as $genre)
+                                    <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}} » </a>
+                                    @endforeach
+                                    <span class="breadcrumb_last" aria-current="page">{{$getMovie->movie_title}}</span></span></span></span></div>
                 </div>
             </div>
         </div>
@@ -29,12 +34,16 @@
                     <div class="movie_info col-xs-12">
                         <div class="movie-poster col-md-3">
                             <img class="movie-thumb" src="{{asset($getMovie->movie_image)}}" alt="{{$getMovie->movie_title}}">
+                            @if ($getMovie->movie_resolution !=5)
                             <div class="bwa-content">
                                 <div class="loader"></div>
-                                <a href="xemphim.php" class="bwac-btn">
+                                <a href="{{route('watch', $getMovie->movie_slug)}}" class="bwac-btn">
                                     <i class="fa fa-play"></i>
                                 </a>
                             </div>
+                            @else
+                            <a href="#post-trailer" style="display:block" class="btn btn-primary post-trailer">Xem trailer</a>
+                            @endif
                         </div>
                         <div class="film-poster col-md-9">
                             <h1 class="movie-title title-1" style="display:block;line-height:35px;margin-bottom: -14px;color: #ffed4d;text-transform: uppercase;font-size: 18px;">{{$getMovie->movie_title}}</h1>
@@ -50,14 +59,27 @@
                                         Cam
                                         @elseif ($getMovie->movie_resolution == 4)
                                         FullHD
-                                        @endif</span><span class="episode">@if ($getMovie->movie_subtitle == 1)
+                                        @elseif ($getMovie->movie_resolution == 5)
+                                        Trailer
+                                        @endif</span>
+                                    @if ($getMovie->movie_resolution != 5)
+                                    <span class="episode">@if ($getMovie->movie_subtitle == 1)
                                         Phụ đề
                                         @else
                                         Thuyết minh
-                                        @endif</span></li>
+                                        @endif
+                                    </span>
+                                    @endif
+                                </li>
                                 <li class="list-info-group-item"><span>Thời lượng</span> : {{$getMovie->movie_time}}</li>
+                                <li class="list-info-group-item"><span>Tập phim</span> : {{$getMovie->sotap}}/{{$getMovie->sotap}} - Hoàn thành</li>
+                                @if ($getMovie->movie_season != 0)
+                                <li class="list-info-group-item"><span>Season</span> : {{$getMovie->movie_season}}</li>
+                                @endif
                                 <li class="list-info-group-item"><span>Thể loại</span> :
-                                    <a href="" rel="category tag">{{$getMovie->genre_title}}</a>
+                                    @foreach($getMovie->movie_genre as $genre)
+                                    <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}}, </a>
+                                    @endforeach
                                 </li>
                                 <li class="list-info-group-item"><span>Danh mục phim</span> :
                                     <a href="" rel="category tag">{{$getMovie->category_title}}</a>
@@ -76,7 +98,7 @@
                 </div>
                 <div class="entry-content htmlwrap clearfix">
                     <div class="video-item halim-entry-box">
-                        <article id="post-38424" class="item-content">
+                        <article id="" class="item-content">
                             Phim <a href="https://phimhay.co/goa-phu-den-38424/">{{$getMovie->movie_title}}</a> - 2021 - Mỹ:
                             <p>{{$getMovie->movie_description}}</p>
                         </article>
@@ -91,18 +113,43 @@
                         <article id="post-38424" class="item-content">
                             @if($getMovie->movie_tags != NULL)
                             @php
-                                $tags = array();
-                                $tags = explode(',', $getMovie->movie_tags);
+                            $tags = array();
+                            $tags = explode(',', $getMovie->movie_tags);
                             @endphp
                             @foreach($tags as $key => $tag)
-                                <a href="{{route('tagsMovie', $tag)}}">{{$tag}}</a>
+                            <a href="{{route('tagsMovie', $tag)}}">{{$tag}}</a>
                             @endforeach
                             @else
-                                {{$getMovie->movie_title}}
+                            {{$getMovie->movie_title}}
                             @endif
                         </article>
                     </div>
                 </div>
+
+                <div class="section-bar clearfix">
+                    <h2 class="section-title"><span style="color:#ffed4d">Bình luận</span></h2>
+                </div>
+                <div class="entry-content htmlwrap clearfix">
+                    @php
+                    $currentUrl = Request::url();
+                    @endphp
+                    <div class="video-item halim-entry-box">
+                        <div class="fb-comments" data-href="{{$currentUrl}}" data-width="100%" data-numposts="5"></div>
+                    </div>
+                </div>
+
+                @if ($getMovie->movie_trailer)
+                <div class="section-bar clearfix" id="post-trailer">
+                    <h2 class="section-title"><span style="color:#ffed4d">Trailer</span></h2>
+                </div>
+                <div class="entry-content htmlwrap clearfix">
+                    <div class="video-item halim-entry-box">
+                        <article class="item-content">
+                            <iframe width="100%" height="315" src="{{$getMovie->movie_trailer}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </article>
+                    </div>
+                </div>
+                @endif
             </div>
         </section>
         <section class="related-movies">
@@ -126,6 +173,8 @@
                                     Cam
                                     @elseif ($movie->movie_resolution == 4)
                                     FullHD
+                                    @elseif ($movie->movie_resolution == 5)
+                                    Trailer
                                     @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movie->movie_subtitle == 1)
                                     Phụ đề
                                     @else
@@ -175,6 +224,6 @@
             </div>
         </section>
     </main>
-    <aside id="sidebar" class="col-xs-12 col-sm-12 col-md-4"></aside>
+    @include('layouts.sidebar')
 </div>
 @endsection

@@ -33,8 +33,16 @@
                         {!! Form::text('title_en', isset($movie) ? $movie->movie_en : '',['class'=>'form-control', 'placeholder' =>'Nhập dữ liệu']) !!}
                     </div>
                     <div class="form-group">
+                        {!! Form::label('sotap', 'Số tập', []) !!}
+                        {!! Form::number('sotap', isset($movie) ? $movie->sotap : '',['class'=>'form-control', 'placeholder' =>'Nhập số tập']) !!}
+                    </div>
+                    <div class="form-group">
                         {!! Form::label('slug', 'Slug', []) !!}
                         {!! Form::text('slug', isset($movie) ? $movie->movie_slug : '',['class'=>'form-control', 'id'=>'convert_slug']) !!}
+                    </div>
+                    <div class="form-group">
+                        {!! Form::label('trailer', 'Trailer', []) !!}
+                        {!! Form::text('trailer', isset($movie) ? $movie->movie_trailer : '',['class'=>'form-control']) !!}
                     </div>
                     <div class="form-group">
                         {!! Form::label('description', 'Miêu tả', []) !!}
@@ -49,8 +57,17 @@
                         {!! Form::select('category', $listCategory, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!}
                     </div>
                     <div class="form-group">
-                        {!! Form::label('genre', 'Thể loại', []) !!}
-                        {!! Form::select('genre', $listGenre, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!}
+                        {!! Form::label('genre', 'Thể loại', []) !!} </br>
+                        <!-- {!! Form::select('genre', $listGenre, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!} -->
+                        @foreach ($listGenre as $genre)
+                        @if (isset($movie))
+                        {!! Form::checkbox('genre[]', $genre->genre_id, isset($getGenreMovie) && $getGenreMovie->contains($genre->genre_id) == $genre->genre_id ? true : false) !!}
+                        @else
+                        {!! Form::checkbox('genre[]', $genre->genre_id, '') !!}
+                        @endif
+                        {!! Form::label('genre', $genre->genre_title) !!}
+                        &nbsp; &nbsp
+                        @endforeach
                     </div>
                     <div class="form-group">
                         {!! Form::label('country', 'Quốc gia', []) !!}
@@ -66,7 +83,7 @@
                     </div>
                     <div class="form-group">
                         {!! Form::label('resolution', 'Định dạng', []) !!}
-                        {!! Form::select('resolution', ['0' => 'HD', '1' => 'SD','2' => 'HDCam','3' => 'Cam','4' => 'FullHD'], isset($movie) ? $movie->movie_resolution : '', ['class' => 'form-control']) !!}
+                        {!! Form::select('resolution', ['0' => 'HD', '1' => 'SD','2' => 'HDCam','3' => 'Cam','4' => 'FullHD','5'=>'Trailer'], isset($movie) ? $movie->movie_resolution : '', ['class' => 'form-control']) !!}
                     </div>
                     <div class="form-group">
                         {!! Form::label('subtitle', 'Phụ đề', []) !!}
@@ -105,9 +122,11 @@
                 <th>Danh mục</th>
                 <th>Thể loại</th>
                 <th>Quốc gia</th>
+                <th>Số tập</th>
                 <th>Thời lượng</th>
                 <th>Trạng thái</th>
                 <th>Năm phim </th>
+                <th>Season </th>
                 <th>Ngày tạo</th>
                 <th>Chức năng</th>
             </tr>
@@ -128,6 +147,8 @@
                     <span style="color:red"> Cam </span>
                     @elseif ($movies->movie_resolution == 4)
                     <span style="color:red"> FullHD </span>
+                    @elseif ($movies->movie_resolution == 5)
+                    <span style="color:red"> Trailer </span>
                     @endif
                 </td>
                 <td>@if ($movies->movie_subtitle == 1)
@@ -142,9 +163,14 @@
                     <span> Không </span>
                     @endif
                 </td>
-                <td>{{$movies->category_title}}</td>
-                <td>{{$movies->genre_title}}</td>
-                <td>{{$movies->country_title}}</td>
+                <td>{{$movies->category->category_title}}</td>
+                <td>
+                    @foreach ($movies->movie_genre as $genre)
+                    <span class="badge badge-dark">{{$genre->genre_title}}</span>
+                    @endforeach
+                </td>
+                <td>{{$movies->country->country_title}}</td>
+                <td>{{$movies->sotap}}</td>
                 <td>{{$movies->movie_time}}</td>
                 <td>@if ($movies->movie_status == 1)
                     <span style="color:green"> Hiển thị</span>
@@ -154,6 +180,11 @@
                 </td>
                 <td>
                     {!! Form::selectYear('year', 2000, 2022, isset($movies->movie_year) ? $movies->movie_year : '',['class'=> 'select-year','id' => $movies->movie_id] ) !!}
+                </td>
+                <td>
+                    <form method="POST">
+                        {!! Form::selectRange('season', 0, 20, isset($movies->movie_season) ? $movies->movie_season : '',['class'=> 'select-season', 'id' => $movies->movie_id] ) !!}
+                    </form>
                 </td>
                 <td>{{ $movies->created_at->format('Y-m-d') }}</td>
                 <td style="text-align:center">

@@ -16,6 +16,11 @@ function getMenuTopSidebar($name)
         ->orderBy('created_at', 'DESC')
         ->take(10)
         ->get();
+    $listTrailerSideBar = Movie::where('movie_resolution', 5)
+        ->where('movie_status', 1)
+        ->orderBy('created_at', 'DESC')
+        ->take(10)
+        ->get();
     if ($name == 'category') {
         return $listCategory;
     } else if ($name == 'genre') {
@@ -24,6 +29,8 @@ function getMenuTopSidebar($name)
         return $listCountry;
     } else if ($name == 'hot-sidebar') {
         return $listHotSideBar;
+    } else if ($name == 'trailer-sidebar') {
+        return $listTrailerSideBar;
     }
 }
 function createImage($getImage)
