@@ -1,11 +1,17 @@
 @extends('layouts.layout')
 @section('content')
+<style>
+    .iframe_phim iframe {
+        width: 100%;
+        height: 500px;
+    }
+</style>
 <div class="row container" id="wrapper">
     <div class="halim-panel-filter">
         <div class="panel-heading">
             <div class="row">
                 <div class="col-xs-6">
-                    <div class="yoast_breadcrumb hidden-xs"><span><span><a href="">Phim hay</a> » <span><a href="danhmuc.php">Trung Quốc</a> » <span class="breadcrumb_last" aria-current="page">Tôi Và Chúng Ta Ở Bên Nhau</span></span></span></span></div>
+                    <div class="yoast_breadcrumb hidden-xs"><span><span><a href="">{{$getMovie->movie_title}}</a> » <span><a href="{{route('country', $getMovie->country->country_slug )}}">{{$getMovie->country->country_title}}</a> » <span class="breadcrumb_last" aria-current="page">{{$getMovie->movie_title}}</span></span></span></span></div>
                 </div>
             </div>
         </div>
@@ -16,12 +22,11 @@
     <main id="main-contents" class="col-xs-12 col-sm-12 col-md-8">
         <section id="content" class="test">
             <div class="clearfix wrap-content">
+                <div class="iframe_phim">
+                    {!! $getEpisode->episode_link !!}
+                </div>
 
-                @foreach ($getMovie->episode as $episode)
-                {!! $episode->episode_link !!}
-                @endforeach
-
-                <div class="button-watch">
+                <!-- <div class="button-watch">
                     <ul class="halim-social-plugin col-xs-4 hidden-xs">
                         <li class="fb-like" data-href="" data-layout="button_count" data-action="like" data-size="small" data-show-faces="true" data-share="true"></li>
                     </ul>
@@ -50,7 +55,7 @@
                         <li class="fb-like" data-href="" data-layout="button_count" data-action="like" data-size="small" data-show-faces="true" data-share="true"></li>
                         <div class="fb-save" data-uri="" data-size="small"></div>
                     </ul>
-                </div>
+                </div> -->
 
                 <div class="clearfix"></div>
                 <div class="clearfix"></div>
@@ -61,7 +66,7 @@
                         </div>
                     </a>
                     <div class="title-wrapper-xem full">
-                        <h1 class="entry-title"><a href="" title="Tôi Và Chúng Ta Ở Bên Nhau" class="tl">Tôi Và Chúng Ta Ở Bên Nhau tập 1</a></h1>
+                        <h1 class="entry-title"><a href="" title="{{$getMovie->movie_title}}" class="tl">{{$getMovie->movie_title}}</a></h1>
                     </div>
                 </div>
                 <div class="entry-content htmlwrap clearfix collapse" id="expand-post-content">
@@ -72,32 +77,40 @@
                     <div id="halim-ajax-list-server"></div>
                 </div>
                 <div id="halim-list-server">
+                    @if ($getMovie->movie_resolution == 0)
                     <ul class="nav nav-tabs" role="tablist">
-                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> Vietsub</a></li>
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> HD </a></li>
                     </ul>
+                    @elseif ($getMovie->movie_resolution == 1)
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> SD </a></li>
+                    </ul>
+                    @elseif ($getMovie->movie_resolution == 2)
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> HDCam </a></li>
+                    </ul>
+                    @elseif ($getMovie->movie_resolution == 3)
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> Cam </a></li>
+                    </ul>
+                    @elseif ($getMovie->movie_resolution == 4)
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> FullHD </a></li>
+                    </ul>
+                    @elseif ($getMovie->movie_resolution == 5)
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li role="presentation" class="active server-1"><a href="#server-0" aria-controls="server-0" role="tab" data-toggle="tab"><i class="hl-server"></i> Trailer</a></li>
+                    </ul>
+                    @endif
+
                     <div class="tab-content">
                         <div role="tabpanel" class="tab-pane active server-1" id="server-0">
                             <div class="halim-server">
                                 <ul class="halim-list-eps">
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 active halim-info-1-1 box-shadow" data-post-id="37976" data-server="1" data-episode="1" data-position="first" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 1 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 1">1</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-2 box-shadow" data-post-id="37976" data-server="1" data-episode="2" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 2 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 2">2</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-3 box-shadow" data-post-id="37976" data-server="1" data-episode="3" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 3 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 3">3</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-4 box-shadow" data-post-id="37976" data-server="1" data-episode="4" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 4 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 4">4</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-5 box-shadow" data-post-id="37976" data-server="1" data-episode="5" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 5 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 5">5</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-6 box-shadow" data-post-id="37976" data-server="1" data-episode="6" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 6 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 6">6</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-7 box-shadow" data-post-id="37976" data-server="1" data-episode="7" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 7 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 7">7</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-8 box-shadow" data-post-id="37976" data-server="1" data-episode="8" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 8 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 8">8</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-9 box-shadow" data-post-id="37976" data-server="1" data-episode="9" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 9 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 9">9</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-10 box-shadow" data-post-id="37976" data-server="1" data-episode="10" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 10 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 10">10</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-11 box-shadow" data-post-id="37976" data-server="1" data-episode="11" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 11 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 11">11</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-12 box-shadow" data-post-id="37976" data-server="1" data-episode="12" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 12 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 12">12</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-13 box-shadow" data-post-id="37976" data-server="1" data-episode="13" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 13 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 13">13</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-14 box-shadow" data-post-id="37976" data-server="1" data-episode="14" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 14 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 14">14</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-15 box-shadow" data-post-id="37976" data-server="1" data-episode="15" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 15 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 15">15</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-16 box-shadow" data-post-id="37976" data-server="1" data-episode="16" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 16 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 16">16</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-17 box-shadow" data-post-id="37976" data-server="1" data-episode="17" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 17 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 17">17</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-18 box-shadow" data-post-id="37976" data-server="1" data-episode="18" data-position="" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 18 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 18">18</span></li>
-                                    <li class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-19 box-shadow" data-post-id="37976" data-server="1" data-episode="19" data-position="last" data-embed="0" data-title="Xem phim Tôi Và Chúng Ta Ở Bên Nhau - Tập 19 - Be Together - vietsub + Thuyết Minh" data-h1="Tôi Và Chúng Ta Ở Bên Nhau - tập 19">19</span></li>
+                                    @foreach ($getMovie->episode as $key => $episode)
+                                    <li><a href="{{url('xem-phim/'. $getMovie->movie_slug.'/tap-'.$episode->episode.'.html')}}" class="halim-episode"><span class="halim-btn halim-btn-2 {{ ($ep == $episode->episode) ? 'active' : '' }} halim-info-1-1 box-shadow" data-post-id="37976" data-server="1" data-episode="1" data-position="first" data-embed="0" data-title="Xem phim {{$getMovie->movie_title}} - Tập {{$episode->episode}} - {{$getMovie->movie_en}} - Vietsub + Thuyết Minh" data-h1="{{$getMovie->movie_title}} - tập {{$episode->episode}}">{{$episode->episode}}</span></a></li>
+                                    @endforeach
+
                                 </ul>
                                 <div class="clearfix"></div>
                             </div>

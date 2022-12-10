@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Country;
+use App\Models\Episode;
 use App\Models\Genre;
 use App\Models\Move_Genre;
 use App\Models\Movie;
@@ -70,6 +71,7 @@ class MovieController extends Controller
             'sotap'            => $data['sotap'],
             'movie_resolution' => $data['resolution'],
             'movie_time'       => $data['time'],
+            'movie_about'      => $data['about'],
             'movie_trailer'    => $data['trailer'],
             'movie_subtitle'   => $data['subtitle'],
             'movie_image'      => createImage($request->file('image')),
@@ -155,6 +157,7 @@ class MovieController extends Controller
         $movie->movie_subtitle = $data['subtitle'];
         $movie->movie_status = $data['status'];
         $movie->sotap = $data['sotap'];
+        $movie->movie_about = $data['about'];
         $movie->movie_time = $data['time'];
         $movie->movie_trailer = $data['trailer'];
         $movie->movie_tags = $data['tags'];
@@ -187,6 +190,7 @@ class MovieController extends Controller
             unlink("$getImageMovie");
         }
         Move_Genre::whereIn('movie_id', [$getMovie->movie_id])->delete();
+        Episode::whereIn('movie_id', [$getMovie->movie_id])->delete();
         Movie::where('movie_id', $id)->delete();
         return redirect()->back();
     }

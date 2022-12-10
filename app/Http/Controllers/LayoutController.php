@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Country;
+use App\Models\Episode;
 use App\Models\Genre;
 use App\Models\Move_Genre;
 use App\Models\Movie;
@@ -55,9 +56,25 @@ class LayoutController extends Controller
             ->whereNotIn('movie.movie_slug', [$slug])
             ->where('movie.movie_status', 1)
             ->get();
+        $getEpisode = Episode::with('movie')
+            ->where('movie_id', $getMovie->movie_id)
+            ->orderBy('created_at', 'DESC')
+            ->take(3)
+            ->get();
+        $getFirstEpisode = Episode::with('movie')
+            ->where('movie_id', $getMovie->movie_id)
+            ->orderBy('created_at', 'DESC')
+            ->take(1)
+            ->first();
+        $countEpisode = Episode::with('movie')
+            ->where('movie_id', $getMovie->movie_id)
+            ->count();
         return view('layouts.page.movie', [
             'getMovie' => $getMovie,
+            'getEpisode' => $getEpisode,
             'listMovieRelate' => $listMovieRelate,
+            'getFirstEpisode' => $getFirstEpisode,
+            'countEpisode' => $countEpisode,
         ]);
     }
 
@@ -97,14 +114,25 @@ class LayoutController extends Controller
         return view('layouts.page.episode');
     }
 
-    public function watch($slug)
+    public function watch($slug, $ep)
     {
-        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'country','episode')
+        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'country', 'episode')
             ->where('movie_slug', $slug)
             ->where('movie_status', 1)
             ->first();
+        if (isset($ep)) {
+            $episode = $ep;
+            $episode = substr($ep, 4, 1);
+        } else {
+            $episode = 1;
+        }
+        $getEpisode = Episode::where('movie_id', $getMovie->movie_id)
+            ->where('episode', $episode)
+            ->first();
         return view('layouts.page.watch', [
-            'getMovie' => $getMovie
+            'getMovie' => $getMovie,
+            'getEpisode' => $getEpisode,
+            'ep' => $episode,
         ]);
     }
 
@@ -115,6 +143,7 @@ class LayoutController extends Controller
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
+
         return view('layouts.page.year', [
             'getMovie'  => $getMovie,
             'yearMovie' => $year,

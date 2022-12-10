@@ -4,7 +4,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <a href="{{route('movie.create')}}" class="btn btn-primary">Liệt kê danh sách</a>
+                <a href="{{route('episode.index')}}" class="btn btn-primary">Liệt kê danh sách</a>
                 <div class="card-header"> Tập Phim </div>
 
                 <div class="card-body">
@@ -27,13 +27,19 @@
                         {!! Form::label('link','Link phim',[]) !!}
                         {!! Form::text('link', isset($episode) ? $episode->episode_link : '', ['class'=>'form-control']) !!}
                     </div>
+                    @if(isset($movie))
                     <div class="form-group">
                         {!! Form::label('episode','Tập phim',[]) !!}
-                        <select name="episode" class="form-control" id="show_movie">
-
+                        {!! Form::number('episode', isset($episode) ? $episode->episode : '', ['class' => 'form-control', isset($episode) ? 'readonly' : '']) !!}
+                    </div>
+                    @else
+                    <div class="form-group">
+                        {!! Form::label('episode','Tập phim',[]) !!}
+                        <select name="episode" id="show_movie" class="form-control">
 
                         </select>
                     </div>
+                    @endif
                     @if (!isset($movie))
                     <div class="text-center">
                         {!! Form::submit('Thêm dữ liệu',['class'=>'btn btn-success']) !!}

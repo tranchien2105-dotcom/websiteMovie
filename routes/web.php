@@ -26,12 +26,12 @@ Route::get('/phim/{slug}.html', [LayoutController::class, 'movie'])->name('movie
 Route::get('/danh-muc/{slug}.html', [LayoutController::class, 'category'])->name('category');
 Route::get('/the-loai/{slug}.html', [LayoutController::class, 'genre'])->name('genre');
 Route::get('/quoc-gia/{slug}.html', [LayoutController::class, 'country'])->name('country');
-Route::get('/xem-phim/{slug}.html', [LayoutController::class, 'watch'])->name('watch');
-Route::get('/tap-phim.html', [LayoutController::class, 'episode'])->name('episode');
+Route::get('/xem-phim/{slug}/{ep}.html', [LayoutController::class, 'watch']);
+Route::get('/tap-phim.html', [LayoutController::class, 'episode'])->name('sotap');
 Route::get('/name-phim/{year}.html', [LayoutController::class, 'yearMovie'])->name('yearMovie');
-Route::get('/tu-khoa/{tags}.html',[LayoutController::class, 'tagsMovie'])->name('tagsMovie');
-Route::post('/loc-phim-topbar.html',[LayoutController::class,'filterMovie'])->name('filterMovie');
-Route::get('/tim-kiem-phim.html',[LayoutController::class,'searchMovie'])->name('searchMovie');
+Route::get('/tu-khoa/{tags}.html', [LayoutController::class, 'tagsMovie'])->name('tagsMovie');
+Route::post('/loc-phim-topbar.html', [LayoutController::class, 'filterMovie'])->name('filterMovie');
+Route::get('/tim-kiem-phim.html', [LayoutController::class, 'searchMovie'])->name('searchMovie');
 
 
 Auth::routes();
@@ -45,6 +45,6 @@ Route::resource('episode', EpisodeController::class);
 Route::get('/select-movie', [EpisodeController::class, 'selectEpisode'])->name('selectEpisode');
 
 Route::resource('movie', MovieController::class);
-Route::post('/update-year-movie',[MovieController::class,'updateYearMovie'])->name('updateYearMovie');
-Route::post('/update-season-movie',[MovieController::class,'updateSeasonMovie'])->name('updateSeasonMovie');
-Route::post('/sortCategory',[CategoryController::class,'sortCategory'])->name('sortCategory');
+Route::post('/update-year-movie', [MovieController::class, 'updateYearMovie'])->name('updateYearMovie');
+Route::post('/update-season-movie', [MovieController::class, 'updateSeasonMovie'])->name('updateSeasonMovie');
+Route::post('/sortCategory', [CategoryController::class, 'sortCategory'])->name('sortCategory');

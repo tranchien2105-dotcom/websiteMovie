@@ -15,6 +15,10 @@ class EpisodeController extends Controller
      */
     public function index()
     {
+        $listEpisode = Episode::with('movie')->orderBy('created_at', 'ASC')->get();
+        return view('admin.episode.index', [
+            'listEpisode' => $listEpisode,
+        ]);
     }
 
     /**
@@ -46,7 +50,7 @@ class EpisodeController extends Controller
             'episode'      => $data['episode'],
         ];
         Episode::insert($episode);
-        return redirect()->back();
+        return redirect()->route('episode.index');
     }
 
     /**
@@ -68,6 +72,13 @@ class EpisodeController extends Controller
      */
     public function edit($id)
     {
+        $listMovie = Movie::orderBy('created_at', 'DESC')->pluck('movie_title', 'movie_id');
+        $episode = Episode::where('episode_id', $id)->first();
+
+        return view('admin.episode.create', [
+            'listMovie' => $listMovie,
+            'episode'   => $episode,
+        ]);
     }
 
     /**
@@ -79,6 +90,14 @@ class EpisodeController extends Controller
      */
     public function update(Request $request, $id)
     {
+        $data = $request->all();
+        $episode = [
+            'episode_link' => $data['link'],
+            'movie_id'     => $data['movie_id'],
+            'episode'      => $data['episode'],
+        ];
+        Episode::where('episode_id', $id)->update($episode);
+        return redirect()->route('episode.index');
     }
 
     /**
@@ -89,6 +108,8 @@ class EpisodeController extends Controller
      */
     public function destroy($id)
     {
+        Episode::where('episode_id', $id)->delete();
+        return redirect()->route('episode.index')->back();
     }
 
     public function selectEpisode()

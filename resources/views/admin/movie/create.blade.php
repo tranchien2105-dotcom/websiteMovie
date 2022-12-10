@@ -54,7 +54,7 @@
                     </div>
                     <div class="form-group">
                         {!! Form::label('category', 'Danh mục', []) !!}
-                        {!! Form::select('category', $listCategory, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!}
+                        {!! Form::select('category', $listCategory, isset($movie) ? $movie->category_id : '', ['class' => 'form-control']) !!}
                     </div>
                     <div class="form-group">
                         {!! Form::label('genre', 'Thể loại', []) !!} </br>
@@ -71,7 +71,7 @@
                     </div>
                     <div class="form-group">
                         {!! Form::label('country', 'Quốc gia', []) !!}
-                        {!! Form::select('country',$listCountry, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!}
+                        {!! Form::select('country',$listCountry, isset($movie) ? $movie->country_id : '', ['class' => 'form-control']) !!}
                     </div>
                     <div class="form-group">
                         {!! Form::label('time', 'Thời lượng', []) !!}
@@ -80,6 +80,10 @@
                     <div class="form-group">
                         {!! Form::label('hot', 'Phim hot', []) !!}
                         {!! Form::select('hot', ['1' => 'Hot', '0' => 'Không'], isset($movie) ? $movie->movie_hot : '', ['class' => 'form-control']) !!}
+                    </div>
+                    <div class="form-group">
+                        {!! Form::label('about', 'Thuộc phim', []) !!}
+                        {!! Form::select('about', ['phimle' => 'Phim Lẻ', 'phimbo' => 'Phim Bộ'], isset($movie) ? $movie->movie_about : '', ['class' => 'form-control']) !!}
                     </div>
                     <div class="form-group">
                         {!! Form::label('resolution', 'Định dạng', []) !!}
@@ -119,6 +123,7 @@
                 <th>Định dạng</th>
                 <th>Phụ đề</th>
                 <th>Độ Hot</th>
+                <th>Thuộc phim</th>
                 <th>Danh mục</th>
                 <th>Thể loại</th>
                 <th>Quốc gia</th>
@@ -161,6 +166,12 @@
                     <span style="color:red"> Hot </span>
                     @else
                     <span> Không </span>
+                    @endif
+                </td>
+                <td>@if ($movies->movie_about == 'phimle')
+                    <span> Phim lẻ </span>
+                    @else
+                    <span> Phim bộ </span>
                     @endif
                 </td>
                 <td>{{$movies->category->category_title}}</td>

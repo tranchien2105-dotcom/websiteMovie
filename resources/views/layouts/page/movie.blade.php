@@ -5,12 +5,18 @@
         <div class="panel-heading">
             <div class="row">
                 <div class="col-xs-6">
-                    <div class="yoast_breadcrumb hidden-xs"><span><span><a href="{{route('category',$getMovie->category->category_slug)}}">{{$getMovie->category->category_title}}</a> »
+                    <div class="yoast_breadcrumb hidden-xs">
+                        <span>
+                            <span><a href="{{route('category',$getMovie->category->category_slug)}}">{{$getMovie->category->category_title}}</a> »
                                 <span><a href="{{route('category',$getMovie->category->category_slug)}}">{{$getMovie->country->country_title}}</a> »
                                     @foreach($getMovie->movie_genre as $genre)
                                     <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}} » </a>
                                     @endforeach
-                                    <span class="breadcrumb_last" aria-current="page">{{$getMovie->movie_title}}</span></span></span></span></div>
+                                    <span class="breadcrumb_last" aria-current="page">{{$getMovie->movie_title}}</span>
+                                </span>
+                            </span>
+                        </span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -34,16 +40,20 @@
                     <div class="movie_info col-xs-12">
                         <div class="movie-poster col-md-3">
                             <img class="movie-thumb" src="{{asset($getMovie->movie_image)}}" alt="{{$getMovie->movie_title}}">
+                           
                             @if ($getMovie->movie_resolution !=5)
+                            @if(isset($episode->movie))
                             <div class="bwa-content">
                                 <div class="loader"></div>
-                                <a href="{{route('watch', $getMovie->movie_slug)}}" class="bwac-btn">
+                                <a href="{{url('/xem-phim/'.$getMovie->movie_slug.'/tap-'.$getFirstEpisode->episode.'.html' )}}" class="bwac-btn">
                                     <i class="fa fa-play"></i>
                                 </a>
                             </div>
+                            @endif
                             @else
                             <a href="#post-trailer" style="display:block" class="btn btn-primary post-trailer">Xem trailer</a>
                             @endif
+                            
                         </div>
                         <div class="film-poster col-md-9">
                             <h1 class="movie-title title-1" style="display:block;line-height:35px;margin-bottom: -14px;color: #ffed4d;text-transform: uppercase;font-size: 18px;">{{$getMovie->movie_title}}</h1>
@@ -72,7 +82,18 @@
                                     @endif
                                 </li>
                                 <li class="list-info-group-item"><span>Thời lượng</span> : {{$getMovie->movie_time}}</li>
-                                <li class="list-info-group-item"><span>Tập phim</span> : {{$getMovie->sotap}}/{{$getMovie->sotap}} - Hoàn thành</li>
+                                <li class="list-info-group-item"><span>Tập phim</span> : 
+                                @if ($getMovie->movie_about == 'phimbo')
+                                {{$countEpisode}}/{{$getMovie->sotap}} - @if ($countEpisode == $getMovie->sotap)
+                                        Hoàn thành
+                                    @else
+                                        Đang cập nhật
+                                    @endif
+                                @else
+                                    HD
+                                    FULLHD
+                                @endif
+                                </li>
                                 @if ($getMovie->movie_season != 0)
                                 <li class="list-info-group-item"><span>Season</span> : {{$getMovie->movie_season}}</li>
                                 @endif
@@ -82,9 +103,21 @@
                                     @endforeach
                                 </li>
                                 <li class="list-info-group-item"><span>Danh mục phim</span> :
-                                    <a href="" rel="category tag">{{$getMovie->category_title}}</a>
+                                    <a href="" rel="category tag">{{$getMovie->category->category_title}}</a>
                                 </li>
-                                <li class="list-info-group-item"><span>Quốc gia</span> : <a href="" rel="tag">{{$getMovie->country_title}}</a></li>
+                                <li class="list-info-group-item"><span>Quốc gia</span> : <a href="" rel="tag">{{$getMovie->country->country_title}}</a></li>
+                                <li class="list-info-group-item"><span>Tập mới</span> :
+                                @if ($getMovie->movie_about == 'phimbo')
+                                @if(isset($episode))
+                                    @foreach ($getEpisode as $episode)
+                                        <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag">Tập {{$episode->episode}}, </a>
+                                    @endforeach
+                                @endif
+                                @else
+                                    <a href="" rel="tag"> HD </a>
+                                    <a href="" rel="tag"> FullHD </a>
+                                @endif
+                                </li>
                             </ul>
                             <div class="movie-trailer hidden"></div>
                         </div>

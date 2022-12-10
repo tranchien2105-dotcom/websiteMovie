@@ -10,4 +10,9 @@ class Episode extends Model
     use HasFactory;
     public $table = "episode";
     protected $primaryKey = 'episode_id';
+
+    public function movie()
+    {
+        return $this->belongsTo(Movie::class, 'movie_id');
+    }
 }
