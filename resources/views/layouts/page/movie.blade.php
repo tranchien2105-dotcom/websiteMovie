@@ -172,13 +172,14 @@
                 </div>
 
                 @if ($getMovie->movie_trailer)
+                
                 <div class="section-bar clearfix" id="post-trailer">
                     <h2 class="section-title"><span style="color:#ffed4d">Trailer</span></h2>
                 </div>
                 <div class="entry-content htmlwrap clearfix">
                     <div class="video-item halim-entry-box">
                         <article class="item-content">
-                            <iframe width="100%" height="315" src="{{$getMovie->movie_trailer}}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                            <iframe width="100%" height="315" src="{{ $getMovie->movie_trailer }}" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
                         </article>
                     </div>
                 </div>
