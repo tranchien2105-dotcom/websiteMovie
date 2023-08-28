@@ -40,20 +40,18 @@
                     <div class="movie_info col-xs-12">
                         <div class="movie-poster col-md-3">
                             <img class="movie-thumb" src="{{asset($getMovie->movie_image)}}" alt="{{$getMovie->movie_title}}">
-                           
-                            @if ($getMovie->movie_resolution !=5)
-                            @if(isset($episode->movie))
-                            <div class="bwa-content">
-                                <div class="loader"></div>
-                                <a href="{{url('/xem-phim/'.$getMovie->movie_slug.'/tap-'.$getFirstEpisode->episode.'.html' )}}" class="bwac-btn">
-                                    <i class="fa fa-play"></i>
-                                </a>
-                            </div>
-                            @endif
+                            @if ($getMovie->movie_resolution!=5)
+                                @if($countEpisode > 0)
+                                <div class="bwa-content">
+                                    <div class="loader"></div>
+                                    <a href="{{url('/xem-phim/'.$getMovie->movie_slug.'/tap-'.$getFirstEpisode->episode.'.html' )}}" class="bwac-btn">
+                                        <i class="fa fa-play" aria-hidden="true"></i>
+                                    </a>
+                                </div>
+                                @endif
                             @else
                             <a href="#post-trailer" style="display:block" class="btn btn-primary post-trailer">Xem trailer</a>
                             @endif
-                            
                         </div>
                         <div class="film-poster col-md-9">
                             <h1 class="movie-title title-1" style="display:block;line-height:35px;margin-bottom: -14px;color: #ffed4d;text-transform: uppercase;font-size: 18px;">{{$getMovie->movie_title}}</h1>
@@ -99,7 +97,7 @@
                                 @endif
                                 <li class="list-info-group-item"><span>Thể loại</span> :
                                     @foreach($getMovie->movie_genre as $genre)
-                                    <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}}, </a>
+                                    <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}},  </a>
                                     @endforeach
                                 </li>
                                 <li class="list-info-group-item"><span>Danh mục phim</span> :
@@ -107,19 +105,53 @@
                                 </li>
                                 <li class="list-info-group-item"><span>Quốc gia</span> : <a href="" rel="tag">{{$getMovie->country->country_title}}</a></li>
                                 <li class="list-info-group-item"><span>Tập mới</span> :
-                                @if ($getMovie->movie_about == 'phimbo')
-                                @if(isset($episode))
-                                    @foreach ($getEpisode as $episode)
-                                        <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag">Tập {{$episode->episode}}, </a>
-                                    @endforeach
-                                @endif
+                                @if($countEpisode > 0)
+                                    @if ($getMovie->movie_about == 'phimbo')
+                                        @if(isset($getEpisode))
+                                            @foreach ($getEpisode as $episode)
+                                                <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag">Tập {{$episode->episode}}  </a>
+                                            @endforeach
+                                        @endif
+                                    @elseif ($getMovie->movie_about == 'phimle')
+                                        @foreach($getEpisode as $episode)
+                                            <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag"> {{ $episode->episode }} </a>
+                                        @endforeach
+                                    @endif
                                 @else
-                                    <a href="" rel="tag"> HD </a>
-                                    <a href="" rel="tag"> FullHD </a>
+                                    Đang cập nhật
                                 @endif
                                 </li>
+                                <li>
+                                <ul class="list-inline rating" title="Average Rating">
+                                    @for ($count = 1; $count <= 5; $count++)
+                                        @php
+                                            if ($count <= $rating){
+                                                $color = 'color:#ffcc00;';
+                                            } else {
+                                                $color = 'color:#ccc;';
+                                            }
+                                        @endphp
+                                        <li title="star_rating"
+                                            id="{{$getMovie->movie_id}}-{{$count}}"
+                                            data-index= "{{$count}}"
+                                            data-movie_id="{{$getMovie->movie_id}}"
+                                            data-rating="{{$rating}}"
+                                            class="rating"
+                                            style="cursor:pointer; {{$color}} font-size:30px;">&#9733;</li>
+                                    @endfor
+                                    
+                                </ul>
+                                </li>
+                              
+                                <span class="total_rating"> Đánh giá: {{$rating}}/{{$countTotal}} lượt   </span>
+
                             </ul>
-                            <div class="movie-trailer hidden"></div>
+                            @php
+                                $currentUrl = Request::url();
+                            @endphp
+                            <div class="movie-trailer">
+                              <div class="fb-like" data-href="{{ $currentUrl }}" data-width="" data-layout="" data-action="" data-size="" data-share="true"></div>
+                            </div>
                         </div>
                     </div>
                 </div>

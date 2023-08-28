@@ -1,0 +1,15 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Info extends Model
+{
+    use HasFactory;
+    public $table = "info";
+    public $timestamps = false;
+    protected $fillable = ['info_title', 'info_description', 'info_logo'];
+    protected $primaryKey = 'info_id';
+}

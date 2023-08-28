@@ -14,7 +14,10 @@ class GenreController extends Controller
      */
     public function index()
     {
-        //
+        $listGenre = Genre::all();
+        return view('admin.genre.list', [
+            'listGenre' => $listGenre,
+        ]);
     }
 
     /**
@@ -39,6 +42,17 @@ class GenreController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
+        $validation = $request->validate([
+            'title' => 'required|max:255',
+            'description' => 'required',
+            'status' => 'required',
+            'slug' => 'required'
+        ],[
+            'title.required' => 'Chưa nhập tên thể loại',
+            'description.required' => 'Chưa nhập miêu tả',
+            'status.required' => 'Chưa nhập trạng thái',
+            'slug.required' => 'Chưa nhập slug',
+        ]);
         $genre = [
             'genre_title' => $data['title'],
             'genre_description' => $data['description'],

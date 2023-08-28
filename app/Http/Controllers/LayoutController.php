@@ -8,37 +8,54 @@ use App\Models\Episode;
 use App\Models\Genre;
 use App\Models\Move_Genre;
 use App\Models\Movie;
+use App\Models\Rating;
+use App\Models\Info;
 use Illuminate\Http\Request;
 
 class LayoutController extends Controller
 {
     public function home()
     {
+        $getInfoMeta = Info::first();
+        $metaTitle = $getInfoMeta->info_title;
+        $metaDescription = $getInfoMeta->info_description;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
         $getMovieCategory = Category::with('movie')
             ->where('category_status', 1)
-            ->orderBy('category_id')
+            ->orderBy('created_at', 'ASC')
             ->take(10)
             ->get();
-        $getMovieHot = Movie::where('movie_hot', 1)
+        $getMovieHot = Movie::withCount('episode')
+            ->where('movie_hot', 1)
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->get();
         return view('layouts.page.home', [
-            'getMovie'    => $getMovieCategory,
-            'getMovieHot' => $getMovieHot
+            'getMovie' => $getMovieCategory,
+            'getMovieHot' => $getMovieHot,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
     public function category($slug)
     {
         $getCategory = Category::where('category_slug', $slug)->first();
-        $getMovie = Movie::where('category_id', $getCategory['category_id'])
+        $metaTitle = $getCategory->category_title;
+        $metaDescription = $getCategory->category_description;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
+        $getMovie = Movie::withCount('episode')
+            ->where('category_id', $getCategory['category_id'])
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
         return view('layouts.page.category', [
             'getCategory' => $getCategory,
-            'getMovie'    => $getMovie,
+            'getMovie' => $getMovie,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
@@ -48,6 +65,9 @@ class LayoutController extends Controller
             ->where('movie_slug', $slug)
             ->where('movie_status', 1)
             ->first();
+        $metaTitle = $getMovie->movie_title;
+        $metaDescription = $getMovie->movie_description;
+        $metaImage = $getMovie->movie_image;
         $listMovieRelate = Movie::query()
             ->join('genre', 'movie.genre_id', 'genre.genre_id')
             ->join('category', 'movie.category_id', 'category.category_id')
@@ -69,43 +89,70 @@ class LayoutController extends Controller
         $countEpisode = Episode::with('movie')
             ->where('movie_id', $getMovie->movie_id)
             ->count();
+        $getRating = Rating::where('movie_id', $getMovie->movie_id)->avg('rating_value');
+        $getRating = round($getRating);
+        $countTotal = Rating::where('movie_id', $getMovie->movie_id)->count();
+        $countView = $getMovie->movie_count_views;
+        $countView = $countView + 1;
+        $getMovie->movie_count_views = $countView;
+        $getMovie->save();
+
         return view('layouts.page.movie', [
             'getMovie' => $getMovie,
             'getEpisode' => $getEpisode,
             'listMovieRelate' => $listMovieRelate,
             'getFirstEpisode' => $getFirstEpisode,
             'countEpisode' => $countEpisode,
+            'rating' => $getRating,
+            'countTotal' => $countTotal,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
     public function country($slug)
     {
         $getCountry = Country::where('country_slug', $slug)->first();
-        $getMovie = Movie::where('country_id', $getCountry['country_id'])
+        $metaTitle = $getCountry->country_title;
+        $metaDescription = $getCountry->country_description;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
+        $getMovie = Movie::withCount('episode')
+            ->where('country_id', $getCountry['country_id'])
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
         return view('layouts.page.country', [
             'getCountry' => $getCountry,
-            'getMovie'   => $getMovie,
+            'getMovie' => $getMovie,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
     public function genre($slug)
     {
         $getGenre = Genre::where('genre_slug', $slug)->first();
+        $metaTitle = $getGenre->genre_title;
+        $metaDescription = $getGenre->genre_description;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
         $getGenreMovie = Move_Genre::where('genre_id', $getGenre->genre_id)->get();
         $listGenre = [];
         foreach ($getGenreMovie as $movie) {
             $listGenre[] = $movie->movie_id;
         }
-        $getMovie = Movie::whereIn('movie_id', $listGenre)
+        $getMovie = Movie::withCount('episode')
+            ->whereIn('movie_id', $listGenre)
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
         return view('layouts.page.genre', [
             'getGenre' => $getGenre,
             'getMovie' => $getMovie,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
@@ -120,46 +167,72 @@ class LayoutController extends Controller
             ->where('movie_slug', $slug)
             ->where('movie_status', 1)
             ->first();
+        $metaTitle = 'Xem phim: ' . $getMovie->movie_title;
+        $metaDescription = $getMovie->movie_description;
+        $metaImage = $getMovie->movie_image;
         if (isset($ep)) {
             $episode = $ep;
-            $episode = substr($ep, 4, 1);
+            $episode = substr($ep, 4, 20);
         } else {
             $episode = 1;
         }
         $getEpisode = Episode::where('movie_id', $getMovie->movie_id)
             ->where('episode', $episode)
             ->first();
+        $listMovieRelate = Movie::query()
+            ->join('genre', 'movie.genre_id', 'genre.genre_id')
+            ->join('category', 'movie.category_id', 'category.category_id')
+            ->join('country', 'movie.country_id', 'country.country_id')
+            ->where('movie.category_id', $getMovie['category_id'])
+            ->whereNotIn('movie.movie_slug', [$slug])
+            ->where('movie.movie_status', 1)
+            ->get();
         return view('layouts.page.watch', [
             'getMovie' => $getMovie,
             'getEpisode' => $getEpisode,
             'ep' => $episode,
+            'listMovieRelate' => $listMovieRelate,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
     public function yearMovie($year)
     {
-        $getMovie = Movie::query()
+        $metaTitle = 'Năm phim ' . $year;
+        $metaDescription = 'Tìm phim năm ' . $year;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
+        $getMovie = Movie::withCount('episode')
             ->where('movie_year', $year)
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
-            ->paginate(40);
-
+            ->paginate(5);
         return view('layouts.page.year', [
-            'getMovie'  => $getMovie,
+            'getMovie' => $getMovie,
             'yearMovie' => $year,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
     public function tagsMovie($tags)
     {
-        $getMovie = Movie::query()
+        $getMovie = Movie::withCountr('episode')
             ->where('movie_tags', 'LIKE', '%' . $tags . '%')
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
+        $metaTitle = $tags;
+        $metaDescription = $tags;
+        $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
         return view('layouts.page.tags', [
-            'getMovie'  => $getMovie,
+            'getMovie' => $getMovie,
             'tagsMovie' => $tags,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 
@@ -171,13 +244,13 @@ class LayoutController extends Controller
             $getMovie = Movie::where('movie_topview', 0)
                 ->where('movie_status', 1)
                 ->orderBy('created_at', 'DESC')
-                ->take(20)
+                ->take(5)
                 ->get();
         } else {
             $getMovie = Movie::where('movie_topview', $data['position'])
                 ->where('movie_status', 1)
                 ->orderBy('created_at', 'DESC')
-                ->take(20)
+                ->take(5)
                 ->get();
         }
         $htmlOuput = '';
@@ -195,6 +268,11 @@ class LayoutController extends Controller
             } else if (($movie->movie_resolution == 5)) {
                 $resolution = 'Trailer';
             }
+            $getViewMovie = $movie->movie_count_views;
+            if ($getViewMovie == 0) {
+                $getViewMovie = rand(10, 99999);
+            }
+            ;
             $htmlOuput .= '
                 <div class="item">
                 <a href="' . route("movie", $movie->movie_slug) . '" title="' . $movie->movie_title . '">
@@ -204,12 +282,20 @@ class LayoutController extends Controller
                     </div>
                     <p class="title">' . $movie->movie_title . '</p>
                 </a>
-                <div class="viewsCount" style="color: #9d9d9d;">3.2K lượt xem</div>
-                <div style="float: left;">
-                    <span class="user-rate-image post-large-rate stars-large-vang" style="display: block;/* width: 100%; */">
-                        <span style="width: 0%"></span>
-                    </span>
-                </div>
+                <div class="viewsCount" style="color: #9d9d9d;">' . number_format($getViewMovie) . ' lượt xem</div>
+                <div class="viewsCount" style="color: #9d9d9d;">Năm:' . $movie->movie_year . '</div>
+                        <div style="float: left;">
+                                <ul class="list-inline rating" title="Average Rating">';
+
+            for ($count = 1; $count <= 5; $count++) {
+
+                $htmlOuput .= '<li title="star_rating"
+                                            class="rating"
+                                            style="cursor:pointer; font-size:20px; color:#ffcc00; padding:0">&#9733;</li>';
+            }
+
+            $htmlOuput .= '</ul>
+                        </div>
             </div>
             ';
         }
@@ -219,16 +305,44 @@ class LayoutController extends Controller
     public function searchMovie()
     {
         if (isset($_GET['keyMovie'])) {
-            $getMovie = Movie::where('movie_title', 'LIKE', '%' . $_GET['keyMovie'] . '%')
+            $getMovie = Movie::withCount('episode')
+                ->where('movie_title', 'LIKE', '%' . $_GET['keyMovie'] . '%')
                 ->where('movie_status', 1)
                 ->orderBy('created_at', 'DESC')
                 ->paginate(40);
+            $metaTitle = 'Tìm kiếm phim: ' . $_GET['keyMovie'];
+            $metaDescription = 'Phim hay '.  $_GET['keyMovie'];
+            $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
             return view('layouts.page.search', [
-                'getMovie'   => $getMovie,
-                'keySearch'  => $_GET['keyMovie'],
+                'getMovie' => $getMovie,
+                'keySearch' => $_GET['keyMovie'],
+                'metaTitle' => $metaTitle,
+                'metaDescription' => $metaDescription,
+                'metaImage' => $metaImage,
             ]);
         } else {
             return redirect()->to('/');
         }
+    }
+
+    public function findMovie(Request $request)
+    {
+        $data = $request->all();
+        $movie = Movie::withCount('episode');
+        if ($data['order'] == '' && $data['genre'] == '' && $data['country'] == '' && $data['year'] == '') {
+            return redirect()->back();
+        }
+        if ($data['genre'])
+            $movie = $movie->where('genre_id', $data['genre']);
+        if ($data['country'])
+            $movie = $movie->where('country_id', $data['country']);
+        if ($data['year'])
+            $movie = $movie->where('movie_year', $data['year']);
+        if ($data['order'])
+            $movie = $movie->orderBy('movie_title', 'ASC');
+        $movie = $movie->orderBy('created_at', 'DESC')->paginate(40);
+        return view('layouts.page.filter', [
+            'getMovie' => $movie,
+        ]);
     }
 }

@@ -15,7 +15,7 @@ class EpisodeController extends Controller
      */
     public function index()
     {
-        $listEpisode = Episode::with('movie')->orderBy('created_at', 'ASC')->get();
+        $listEpisode = Episode::with('movie')->orderBy('episode', 'ASC')->get();
         return view('admin.episode.index', [
             'listEpisode' => $listEpisode,
         ]);
@@ -44,13 +44,19 @@ class EpisodeController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
+        $checkEpisode = Episode::where('episode', $data['episode'])
+            ->where('movie_id', $data['movie_id'])
+            ->count();
+        if ($checkEpisode > 0) {
+            return redirect()->back();
+        }
         $episode = [
             'episode_link' => $data['link'],
-            'movie_id'     => $data['movie_id'],
-            'episode'      => $data['episode'],
+            'movie_id' => $data['movie_id'],
+            'episode' => $data['episode'],
         ];
         Episode::insert($episode);
-        return redirect()->route('episode.index');
+        return redirect('/add-episode/' . $data['movie_id']);
     }
 
     /**
@@ -77,7 +83,7 @@ class EpisodeController extends Controller
 
         return view('admin.episode.create', [
             'listMovie' => $listMovie,
-            'episode'   => $episode,
+            'episode' => $episode,
         ]);
     }
 
@@ -93,11 +99,11 @@ class EpisodeController extends Controller
         $data = $request->all();
         $episode = [
             'episode_link' => $data['link'],
-            'movie_id'     => $data['movie_id'],
-            'episode'      => $data['episode'],
+            'movie_id' => $data['movie_id'],
+            'episode' => $data['episode'],
         ];
         Episode::where('episode_id', $id)->update($episode);
-        return redirect()->route('episode.index');
+        return redirect('/add-episode/' . $data['movie_id']);
     }
 
     /**
@@ -109,7 +115,7 @@ class EpisodeController extends Controller
     public function destroy($id)
     {
         Episode::where('episode_id', $id)->delete();
-        return redirect()->route('episode.index')->back();
+        return redirect('/add-episode/' . $id);
     }
 
     public function selectEpisode()
@@ -117,9 +123,30 @@ class EpisodeController extends Controller
         $id = $_GET['id'];
         $getMovie = Movie::where('movie_id', $id)->first();
         $htmlOutput = ' <option value=""> --- Chọn tập phim --- </option>';
-        for ($i = 1; $i <= $getMovie->sotap; $i++) {
-            $htmlOutput .= '<option value="' . $i . '"> ' . $i . ' </option>';
+        if ($getMovie->movie_about == 'phimbo') {
+            for ($i = 1; $i <= $getMovie->sotap; $i++) {
+                $htmlOutput .= '<option value="' . $i . '"> ' . $i . ' </option>';
+            }
+        } else {
+            $htmlOutput .= ' <option value="HD"> HD </option>
+            <option value="FullHD"> FullHD </option>
+            <option value="Cam"> Cam </option>
+            <option value="HDCam"> HDCam</option>';
         }
+
         echo $htmlOutput;
+    }
+
+    public function addEpisode($id)
+    {
+        $getMovie = Movie::where('movie_id', $id)->first();
+        $getListEpisode = Episode::with('movie')
+            ->where('movie_id', $id)
+            ->orderBy('episode', 'DESC')
+            ->get();
+        return view('admin.episode.addepisode', [
+            'listEpisode' => $getListEpisode,
+            'getMovie' => $getMovie,
+        ]);
     }
 }

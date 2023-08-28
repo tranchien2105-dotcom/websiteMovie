@@ -19,10 +19,10 @@
             <tr>
                 <th>{{$index}}</th>
                 <td>{{$episode->movie->movie_title}}</td>
-                <td><img width="70%" src="{{asset($episode->movie->movie_image)}}" alt=""></td>
+                <td><img width="50%" src="{{asset($episode->movie->movie_image)}}" alt=""></td>
                 <td>{{$episode->episode}}</td>
-                <td style="width:20%">{!! $episode->episode_link !!}</td>
-                <td style="text-align:center">
+                <td>{!! $episode->episode_link !!}</td>
+                <td width="15%">
                     {!! Form::open(['route' => ['episode.destroy', $episode->episode_id], 'method'=>'DELETE','onsubmit' =>'return confirm("Bạn có chắc muốn xóa?")']) !!}
                     {!! Form::submit('Xoá',['class'=>'btn btn-danger'],[]) !!}
                     <a href="{{route('episode.edit', $episode->episode_id)}}" class="btn btn-info">Sửa</a>

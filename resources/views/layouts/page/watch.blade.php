@@ -128,82 +128,39 @@
                     <h3 class="section-title"><span>CÓ THỂ BẠN MUỐN XEM</span></h3>
                 </div>
                 <div id="halim_related_movies-2" class="owl-carousel owl-theme related-film">
-                    <article class="thumb grid-item post-38494">
+                    @foreach ($listMovieRelate as $movie)
+                    <article class="thumb grid-item post-38498">
                         <div class="halim-item">
-                            <a class="halim-thumb" href="chitiet.php" title="Câu Chuyện Kinh Dị Cổ Điển">
-                                <figure><img class="lazy img-responsive" src="https://images2-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&gadget=a&no_expand=1&refresh=604800&url=https://1.bp.blogspot.com/-Hp2tnGf-zNQ/YO68R-yZRcI/AAAAAAAAJqY/Nc9qNCLgBtcjeWjOEIrOW45H5Vvva4xNgCLcBGAsYHQ/s320/MV5BNzE1YjdmMWYtMDk5ZS00YzEzLWE4NjctYmFiZmIwNzU0MjQ5XkEyXkFqcGdeQXVyMTA3MDAxNDcw._V1_.jpg" alt="Câu Chuyện Kinh Dị Cổ Điển" title="Câu Chuyện Kinh Dị Cổ Điển"></figure>
-                                <span class="status">HD</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>Vietsub</span>
+                            <a class="halim-thumb" href="{{route('movie',$movie->movie_slug)}}" title="{{$movie->movie_title}}">
+                                <figure><img class="lazy img-responsive" src="{{asset($movie->movie_image)}}" alt="{{$movie->movie_title}}" title="{{$movie->movie_title}}"></figure>
+                                <span class="status">@if ($movie->movie_resolution == 0)
+                                    HD
+                                    @elseif ($movie->movie_resolution == 1)
+                                    SD
+                                    @elseif ($movie->movie_resolution == 2)
+                                    HDCam
+                                    @elseif ($movie->movie_resolution == 3)
+                                    Cam
+                                    @elseif ($movie->movie_resolution == 4)
+                                    FullHD
+                                    @elseif ($movie->movie_resolution == 5)
+                                    Trailer
+                                    @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movie->movie_subtitle == 1)
+                                    Phụ đề
+                                    @else
+                                    Thuyết minh
+                                    @endif</span>
                                 <div class="icon_overlay"></div>
                                 <div class="halim-post-title-box">
                                     <div class="halim-post-title ">
-                                        <p class="entry-title">Câu Chuyện Kinh Dị Cổ Điển</p>
-                                        <p class="original_title">A Classic Horror Story</p>
+                                        <p class="entry-title">{{$movie->movie_title}}</p>
+                                        <p class="original_title">{{$movie->movie_en}}</p>
                                     </div>
                                 </div>
                             </a>
                         </div>
                     </article>
-                    <article class="thumb grid-item post-38494">
-                        <div class="halim-item">
-                            <a class="halim-thumb" href="chitiet.php" title="Câu Chuyện Kinh Dị Cổ Điển">
-                                <figure><img class="lazy img-responsive" src="https://images2-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&gadget=a&no_expand=1&refresh=604800&url=https://1.bp.blogspot.com/-Hp2tnGf-zNQ/YO68R-yZRcI/AAAAAAAAJqY/Nc9qNCLgBtcjeWjOEIrOW45H5Vvva4xNgCLcBGAsYHQ/s320/MV5BNzE1YjdmMWYtMDk5ZS00YzEzLWE4NjctYmFiZmIwNzU0MjQ5XkEyXkFqcGdeQXVyMTA3MDAxNDcw._V1_.jpg" alt="Câu Chuyện Kinh Dị Cổ Điển" title="Câu Chuyện Kinh Dị Cổ Điển"></figure>
-                                <span class="status">HD</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>Vietsub</span>
-                                <div class="icon_overlay"></div>
-                                <div class="halim-post-title-box">
-                                    <div class="halim-post-title ">
-                                        <p class="entry-title">Câu Chuyện Kinh Dị Cổ Điển</p>
-                                        <p class="original_title">A Classic Horror Story</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="thumb grid-item post-38494">
-                        <div class="halim-item">
-                            <a class="halim-thumb" href="chitiet.php" title="Câu Chuyện Kinh Dị Cổ Điển">
-                                <figure><img class="lazy img-responsive" src="https://images2-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&gadget=a&no_expand=1&refresh=604800&url=https://1.bp.blogspot.com/-Hp2tnGf-zNQ/YO68R-yZRcI/AAAAAAAAJqY/Nc9qNCLgBtcjeWjOEIrOW45H5Vvva4xNgCLcBGAsYHQ/s320/MV5BNzE1YjdmMWYtMDk5ZS00YzEzLWE4NjctYmFiZmIwNzU0MjQ5XkEyXkFqcGdeQXVyMTA3MDAxNDcw._V1_.jpg" alt="Câu Chuyện Kinh Dị Cổ Điển" title="Câu Chuyện Kinh Dị Cổ Điển"></figure>
-                                <span class="status">HD</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>Vietsub</span>
-                                <div class="icon_overlay"></div>
-                                <div class="halim-post-title-box">
-                                    <div class="halim-post-title ">
-                                        <p class="entry-title">Câu Chuyện Kinh Dị Cổ Điển</p>
-                                        <p class="original_title">A Classic Horror Story</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="thumb grid-item post-38494">
-                        <div class="halim-item">
-                            <a class="halim-thumb" href="chitiet.php" title="Câu Chuyện Kinh Dị Cổ Điển">
-                                <figure><img class="lazy img-responsive" src="https://images2-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&gadget=a&no_expand=1&refresh=604800&url=https://1.bp.blogspot.com/-Hp2tnGf-zNQ/YO68R-yZRcI/AAAAAAAAJqY/Nc9qNCLgBtcjeWjOEIrOW45H5Vvva4xNgCLcBGAsYHQ/s320/MV5BNzE1YjdmMWYtMDk5ZS00YzEzLWE4NjctYmFiZmIwNzU0MjQ5XkEyXkFqcGdeQXVyMTA3MDAxNDcw._V1_.jpg" alt="Câu Chuyện Kinh Dị Cổ Điển" title="Câu Chuyện Kinh Dị Cổ Điển"></figure>
-                                <span class="status">HD</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>Vietsub</span>
-                                <div class="icon_overlay"></div>
-                                <div class="halim-post-title-box">
-                                    <div class="halim-post-title ">
-                                        <p class="entry-title">Câu Chuyện Kinh Dị Cổ Điển</p>
-                                        <p class="original_title">A Classic Horror Story</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="thumb grid-item post-38494">
-                        <div class="halim-item">
-                            <a class="halim-thumb" href="chitiet.php" title="Câu Chuyện Kinh Dị Cổ Điển">
-                                <figure><img class="lazy img-responsive" src="https://images2-focus-opensocial.googleusercontent.com/gadgets/proxy?container=focus&gadget=a&no_expand=1&refresh=604800&url=https://1.bp.blogspot.com/-Hp2tnGf-zNQ/YO68R-yZRcI/AAAAAAAAJqY/Nc9qNCLgBtcjeWjOEIrOW45H5Vvva4xNgCLcBGAsYHQ/s320/MV5BNzE1YjdmMWYtMDk5ZS00YzEzLWE4NjctYmFiZmIwNzU0MjQ5XkEyXkFqcGdeQXVyMTA3MDAxNDcw._V1_.jpg" alt="Câu Chuyện Kinh Dị Cổ Điển" title="Câu Chuyện Kinh Dị Cổ Điển"></figure>
-                                <span class="status">HD</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>Vietsub</span>
-                                <div class="icon_overlay"></div>
-                                <div class="halim-post-title-box">
-                                    <div class="halim-post-title ">
-                                        <p class="entry-title">Câu Chuyện Kinh Dị Cổ Điển</p>
-                                        <p class="original_title">A Classic Horror Story</p>
-                                    </div>
-                                </div>
-                            </a>
-                        </div>
-                    </article>
-
+                    @endforeach
                 </div>
                 <script>
                     jQuery(document).ready(function($) {

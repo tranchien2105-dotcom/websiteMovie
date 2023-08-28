@@ -14,7 +14,10 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        //
+        $listCategory = Category::all();
+        return view('admin.category.list', [
+            'listCategory' => $listCategory,
+        ]);
     }
 
     /**
@@ -39,6 +42,17 @@ class CategoryController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
+        $validation = $request->validate([
+            'title' => 'required|max:255',
+            'description' => 'required',
+            'status' => 'required',
+            'slug' => 'required'
+        ],[
+            'title.required' => 'Chưa nhập tên thể loại',
+            'description.required' => 'Chưa nhập miêu tả',
+            'status.required' => 'Chưa nhập trạng thái',
+            'slug.required' => 'Chưa nhập slug',
+        ]);
         $category = [
             'category_title' => $data['title'],
             'category_description' => $data['description'],
@@ -46,6 +60,7 @@ class CategoryController extends Controller
             'category_slug'     => $data['slug'],
         ];
         Category::insert($category);
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect()->back();
     }
 
@@ -93,6 +108,7 @@ class CategoryController extends Controller
             'category_slug'     => $data['slug'],
         ];
         Category::where('category_id', $id)->update($category);
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect()->back();
     }
 
@@ -105,6 +121,7 @@ class CategoryController extends Controller
     public function destroy($id)
     {
         Category::where('category_id', $id)->delete();
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect()->back();
     }
 

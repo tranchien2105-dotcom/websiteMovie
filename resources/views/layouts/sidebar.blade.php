@@ -31,11 +31,26 @@
                             </div>
                             <p class="title">{{$movie->movie_title}}</p>
                         </a>
-                        <div class="viewsCount" style="color: #9d9d9d;">3.2K lượt xem</div>
+                        <div class="viewsCount" style="color: #9d9d9d;">
+                            @if($movie->movie_count_views > 0)
+                                {{number_format($movie->movie_count_views)}} lượt xem
+                            @else 
+                                @php
+                                    echo number_format(rand(100,99999))
+                                @endphp lượt xem
+                            @endif
+                        </div>
+                        <div class="viewsCount" style="color: #9d9d9d;">Năm: {{ $movie->movie_year }}</div>
                         <div style="float: left;">
-                            <span class="user-rate-image post-large-rate stars-large-vang" style="display: block;/* width: 100%; */">
-                                <span style="width: 0%"></span>
-                            </span>
+                                <ul class="list-inline rating" title="Average Rating">
+                                    @for ($count = 1; $count <= 5; $count++)
+                                       
+                                        <li title="star_rating"
+                                            class="rating"
+                                            style="cursor:pointer; font-size:20px; color:#ffcc00; padding:0">&#9733;</li>
+                                    @endfor
+                                    
+                                </ul>
                         </div>
                     </div>
                     @endforeach
@@ -78,11 +93,26 @@
                             </div>
                             <p class="title">{{$movie->movie_title}}</p>
                         </a>
-                        <div class="viewsCount" style="color: #9d9d9d;">3.2K lượt xem</div>
+                        <div class="viewsCount" style="color: #9d9d9d;">
+                            @if($movie->movie_count_views > 0)
+                                {{number_format($movie->movie_count_views)}} lượt xem
+                            @else 
+                                @php
+                                    rand(100,99999)
+                                @endphp lượt xem
+                            @endif
+                        </div>
+                        <div class="viewsCount" style="color: #9d9d9d;">Năm: {{ $movie->movie_year }}</div>
                         <div style="float: left;">
-                            <span class="user-rate-image post-large-rate stars-large-vang" style="display: block;/* width: 100%; */">
-                                <span style="width: 0%"></span>
-                            </span>
+                                <ul class="list-inline rating" title="Average Rating">
+                                    @for ($count = 1; $count <= 5; $count++)
+                                       
+                                        <li title="star_rating"
+                                            class="rating"
+                                            style="cursor:pointer; font-size:20px; color:#ffcc00; padding:0">&#9733;</li>
+                                    @endfor
+                                    
+                                </ul>
                         </div>
                     </div>
                     @endforeach

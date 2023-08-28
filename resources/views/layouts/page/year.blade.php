@@ -18,6 +18,11 @@
             <div class="section-bar clearfix">
                 <h1 class="section-title"><span>Năm {{$yearMovie}}</span></h1>
             </div>
+            <div class="section-bar clearfix">
+                <div class="row">
+                    @include('layouts.filter')
+                </div>
+            </div>
             <div class="halim_box">
                 @foreach ($getMovie as $movie)
                 <article class="col-md-3 col-sm-3 col-xs-6 thumb grid-item post-27021">
@@ -36,7 +41,9 @@
                                 FullHD
                                 @elseif ($movie->movie_resolution == 5)
                                 Trailer
-                                @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movie->movie_subtitle == 1)
+                                @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>
+                                {{$movie->episode_count}} / {{$movie->sotap}} |
+                                @if ($movie->movie_subtitle == 1)
                                 Phụ đề
                                 @if ($movie->movie_season != 0)
                                 - Season {{$movie->movie_season}}

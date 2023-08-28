@@ -1,20 +1,16 @@
 <link rel='dns-prefetch' href='//s.w.org' />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <link rel='stylesheet' id='bootstrap-css' href='{{asset("layout/css/bootstrap.min.css?ver=5.7.2")}}' media='all' />
 <link rel='stylesheet' id='style-css' href='{{asset("layout/css/style.css?ver=5.7.2")}}' media='all' />
 <link rel='stylesheet' id='wp-block-library-css' href='{{asset("layout//css/style.min.css?ver=5.7.2")}}' media='all' />
 <script type='text/javascript' src='{{asset("layout/js/jquery.min.js?ver=5.7.2")}}' id='halim-jquery-js'></script>
+
 <style type="text/css" id="wp-custom-css">
     .textwidget p a img {
         width: 100%;
     }
 </style>
-<style>
-    #header .site-title {
-        background: url(https://www.pngkey.com/png/detail/360-3601772_your-logo-here-your-company-logo-here-png.png) no-repeat top left;
-        background-size: contain;
-        text-indent: -9999px;
-    }
-</style>
+
 
 <style>
     #overlay_mb {

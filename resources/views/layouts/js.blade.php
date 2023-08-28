@@ -33,6 +33,63 @@
     });
 </script>
 <script>
+    $(window).on('load',function(){
+        $('#bannerButton').modal('show');
+    });
+</script>
+<script>
+    function removeBackground(movie_id){
+        for(var count = 1; count <=5; count ++){
+            $('#' + movie_id + '-' + count).css('color','#ccc');
+        }
+    }
+    $(document).on('mouseenter','.rating',function(){
+        var index = $(this).data("index");
+        var movie_id = $(this).data('movie_id');
+        removeBackground(movie_id);
+        for (var count = 1; count <= index; count ++ ){
+            $('#' + movie_id + '-' + count).css('color', '#ffcc00');
+        }
+    })
+    $(document).on("mouseleave",'.rating',function(){
+        var index = $(this).data("index");
+        var movie_id = $(this).data('movie_id');
+        var rating = $(this).data("rating");
+        removeBackground(movie_id);
+        for (var count = 1; count <= rating; count ++ ){
+            $('#' + movie_id + '-' + count).css('color', '#ffcc00');
+        }
+    })
+    $(document).on('click','.rating',function(){
+        var index = $(this).data("index");
+        var movie_id = $(this).data('movie_id');
+        $.ajax({
+            url: "{{route('addRating')}}",
+            method: "POST",
+            data: {
+                index:index,
+                movie_id: movie_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(data) {
+                if(data == 'done'){
+                    alert('Bạn đã đánh giá ' + index + " trên 5");
+                    location.reload();
+                } else if(data == 'exist'){
+                    alert('Bạn đã đánh giá phim này rồi, cảm ơn bạn nhé');
+                    location.reload();
+                } else {
+                    alert("Lỗi đánh giá")
+                }
+            }
+        })  
+    })
+    
+
+</script>
+<script>
     $(document).ready(function() {
         $.ajax({
             url: "{{route('filterMovie')}}",

@@ -16,7 +16,7 @@
                     <span class="count">0</span>
                 </button>
                 <button type="button" class="navbar-toggle collapsed pull-right get-locphim-on-mobile">
-                    <a href="javascript:;" id="expand-ajax-filter" style="color: #ffed4d;">Lọc <i class="fas fa-filter"></i></a>
+                    <a href="javascript:;" id="expand-ajax-filter" style="color: #ffed4d;">Lọc <i class="fa fa-filter"></i></a>
                 </button>
             </div>
             <div class="collapse navbar-collapse" id="halim">
@@ -46,7 +46,7 @@
                         <li class="mega dropdown">
                             <a title="Quốc Gia" href="#" data-toggle="dropdown" class="dropdown-toggle" aria-haspopup="true">Năm phim <span class="caret"></span></a>
                             <ul role="menu" class=" dropdown-menu">
-                               @for ($year = 2000; $year<= 2022; $year++)
+                               @for ($year = 2000; $year<= 2023; $year++)
                                     <li><a title="{{$year}}" href="{{route('yearMovie', $year)}}">{{$year}}</a></li>
                                @endfor
                             </ul>
@@ -54,9 +54,7 @@
                 
                     </ul>
                 </div>
-                <ul class="nav navbar-nav navbar-left" style="background:#000;">
-                    <li><a href="#" onclick="locphim()" style="color: #ffed4d;">Lọc Phim</a></li>
-                </ul>
+               
             </div>
         </nav>
         <div class="collapse navbar-collapse" id="search-form">

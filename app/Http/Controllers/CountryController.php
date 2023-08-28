@@ -14,7 +14,10 @@ class CountryController extends Controller
      */
     public function index()
     {
-        //
+        $listCountry = Country::all();
+        return view('admin.country.list', [
+            'listCountry' => $listCountry,
+        ]);
     }
 
     /**
@@ -39,6 +42,23 @@ class CountryController extends Controller
     public function store(Request $request)
     {
         $data = $request->all();
+        $validation = $request->validate([
+            'title' => 'required|max:255',
+            'description' => 'required',
+            'status' => 'required',
+            'slug' => 'required'
+        ],[
+            'title.required' => 'Chưa nhập tên thể loại',
+            'description.required' => 'Chưa nhập miêu tả',
+            'status.required' => 'Chưa nhập trạng thái',
+            'slug.required' => 'Chưa nhập slug',
+        ]);
+        $category = [
+            'category_title' => $data['title'],
+            'category_description' => $data['description'],
+            'category_status'   => $data['status'],
+            'category_slug'     => $data['slug'],
+        ];
         $country = [
             'country_title' => $data['title'],
             'country_description' => $data['description'],

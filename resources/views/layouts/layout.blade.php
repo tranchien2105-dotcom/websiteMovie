@@ -10,24 +10,22 @@
     <meta name="DC.language" scheme="utf-8" content="vi" />
     <meta name="language" content="Việt Nam">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    
 
 
-    <link rel="shortcut icon" href="https://www.pngkey.com/png/detail/360-3601772_your-logo-here-your-company-logo-here-png.png" type="image/x-icon" />
+    <link rel="shortcut icon" href="{{ asset("$getInfor->info_logo")}}" type="image/x-icon" />
     <meta name="revisit-after" content="1 days" />
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
-    <title>Phim hay 2022 - Xem phim hay nhất</title>
-    <meta name="description" content="Phim hay 2021 - Xem phim hay nhất, xem phim online miễn phí, phim hot , phim nhanh" />
-    <link rel="canonical" href="">
+    <title>{{ $metaTitle }}</title>
+    <meta name="description" content="{{ $metaDescription }}" />
+    <link rel="canonical" href="{{ Request::url() }}">
     <link rel="next" href="" />
     <meta property="og:locale" content="vi_VN" />
-    <meta property="og:title" content="Phim hay 2020 - Xem phim hay nhất" />
-    <meta property="og:description" content="Phim hay 2020 - Xem phim hay nhất, phim hay trung quốc, hàn quốc, việt nam, mỹ, hong kong , chiếu rạp" />
-    <meta property="og:url" content="" />
-    <meta property="og:site_name" content="Phim hay 2021- Xem phim hay nhất" />
-    <meta property="og:image" content="" />
-    <meta property="og:image:width" content="300" />
-    <meta property="og:image:height" content="55" />
-
+    <meta property="og:title" content="{{ $metaTitle }}" />
+    <meta property="og:description" content="{{ $metaDescription }}" />
+    <meta property="og:url" content="{{ Request::url() }}" />
+    <meta property="og:site_name" content="{{ $metaTitle }}" />
+    <meta property="og:image" content="{{url($metaImage)}}" />
     @include('layouts.css')
 </head>
 
@@ -40,6 +38,7 @@
     </div>
     <div class="container">
         @yield('content')
+        @include('layouts.page.banner')
     </div>
     <div class="clearfix"></div>
         @include('layouts.footer')

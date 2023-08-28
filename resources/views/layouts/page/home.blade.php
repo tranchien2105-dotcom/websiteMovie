@@ -30,7 +30,9 @@
                                     FullHD
                                     @elseif ($movies->movie_resolution == 5)
                                     Trailer
-                                    @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($movies->movie_subtitle == 1)
+                                    @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>
+                                    {{$movies->episode_count}} / {{$movies->sotap}} |
+                                    @if ($movies->movie_subtitle == 1)
                                     Phụ đề
                                     @if ($movies->movie_season != 0)
                                     - Season {{$movies->movie_season}}
@@ -61,8 +63,11 @@
         @foreach ($getMovie as $category)
         <section id="halim-advanced-widget-2">
             <div class="section-heading">
-                <a href="danhmuc.php" title="{{$category->category_title}}">
+                <a href="{{route('category', $category->category_slug)}}" title="{{$category->category_title}}">
                     <span class="h-text">{{$category->category_title}}</span>
+                </a>
+                <a style="position:absolute; right:0;" href="{{route('category', $category->category_slug)}}" title="{{$category->category_title}}">
+                    <span class="h-text">XEM THÊM</span>
                 </a>
             </div>
             <div id="halim-advanced-widget-2-ajax-box" class="halim_box">
@@ -83,7 +88,9 @@
                                 FullHD
                                 @elseif ($movies->movie_resolution == 5)
                                 Trailer
-                                @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>@if ($cate->movie_subtitle == 1)
+                                @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>
+                                {{$movies->episode_count}} / {{$movies->sotap}} |
+                                @if ($cate->movie_subtitle == 1)
                                 Phụ đề
                                 @if ($cate->movie_season != 0)
                                 - Season {{$cate->movie_season}}
