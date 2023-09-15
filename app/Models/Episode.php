@@ -10,6 +10,7 @@ class Episode extends Model
     use HasFactory;
     public $table = "episode";
     protected $primaryKey = 'episode_id';
+    protected $fillable = ['episode_link', 'movie_id', 'episode', 'server'];
 
     public function movie()
     {

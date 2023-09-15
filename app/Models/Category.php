@@ -10,6 +10,7 @@ class Category extends Model
 {
     use HasFactory;
     public $table = "category";
+    protected $primaryKey = 'category_id';
 
     public function movie()
     {

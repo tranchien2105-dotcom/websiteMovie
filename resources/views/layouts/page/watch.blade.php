@@ -107,13 +107,27 @@
                         <div role="tabpanel" class="tab-pane active server-1" id="server-0">
                             <div class="halim-server">
                                 <ul class="halim-list-eps">
-                                    @foreach ($getMovie->episode as $key => $episode)
-                                    <li><a href="{{url('xem-phim/'. $getMovie->movie_slug.'/tap-'.$episode->episode.'.html')}}" class="halim-episode"><span class="halim-btn halim-btn-2 {{ ($ep == $episode->episode) ? 'active' : '' }} halim-info-1-1 box-shadow" data-post-id="37976" data-server="1" data-episode="1" data-position="first" data-embed="0" data-title="Xem phim {{$getMovie->movie_title}} - Tập {{$episode->episode}} - {{$getMovie->movie_en}} - Vietsub + Thuyết Minh" data-h1="{{$getMovie->movie_title}} - tập {{$episode->episode}}">{{$episode->episode}}</span></a></li>
+                                    @foreach ($getlinkServer as $key => $server)
+                                        @foreach($getlistEpisode as $key => $epi)
+                                            @if($epi->server == $server->linkmovie_id)
+                                            <li><a href="" class="halim-episode"><span class="halim-btn halim-btn-2 halim-info-1-1 box-shadow">{{ $server->linkmovie_title}}</span></a></li>
+                                            <ul class="halim-list-eps">
+                                                @foreach($getlisteachEpisode as $key => $eachEpisode)
+                                                    @if($eachEpisode->server == $server->linkmovie_id)
+                                                        <li><a href="{{url('xem-phim/'. $getMovie->movie_slug.'/tap-'.$eachEpisode->episode.'/server-'.$eachEpisode->server.'.html')}}" class="halim-episode">
+                                                                <span class="halim-btn halim-btn-2 {{ ($ep == $eachEpisode->episode && $activeServer == 'server-'.$server->linkmovie_id ) ? 'active' : '' }} halim-info-1-1 box-shadow" data-title="Xem phim {{$getMovie->movie_title}} - Tập {{$eachEpisode->episode}} - {{$getMovie->movie_en}} - Vietsub + Thuyết Minh" data-h1="{{$getMovie->movie_title}} - tập {{$eachEpisode->episode}}">{{$eachEpisode->episode}}</span>
+                                                            </a>
+                                                        </li>
+                                                    @endif
+                                                @endforeach
+                                            </ul>
+                                            @endif
+                                        @endforeach
                                     @endforeach
-
                                 </ul>
                                 <div class="clearfix"></div>
                             </div>
+                          
                         </div>
                     </div>
                 </div>

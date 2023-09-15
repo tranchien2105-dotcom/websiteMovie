@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Episode;
+use App\Models\LinkMovie;
 use App\Models\Movie;
 use Illuminate\Http\Request;
 
@@ -28,10 +29,12 @@ class EpisodeController extends Controller
      */
     public function create()
     {
+        $getLinkMovie = LinkMovie::orderBy('linkmovie_id', 'DESC')->pluck('linkmovie_title', 'linkmovie_id');
         $listMovie = Movie::orderBy('created_at', 'DESC')
             ->pluck('movie_title', 'movie_id');
         return view('admin.episode.create', [
             'listMovie' => $listMovie,
+            'getLinkMovie' => $getLinkMovie,
         ]);
     }
 
@@ -46,16 +49,20 @@ class EpisodeController extends Controller
         $data = $request->all();
         $checkEpisode = Episode::where('episode', $data['episode'])
             ->where('movie_id', $data['movie_id'])
+            ->where('server', $data['linkserver'])
             ->count();
         if ($checkEpisode > 0) {
+            toastr()->warning('Đã có tập phim', 'Không thành công', ['timeOut' => 5000]);
             return redirect()->back();
         }
         $episode = [
             'episode_link' => $data['link'],
             'movie_id' => $data['movie_id'],
             'episode' => $data['episode'],
+            'server' => $data['linkserver']
         ];
         Episode::insert($episode);
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect('/add-episode/' . $data['movie_id']);
     }
 
@@ -78,12 +85,14 @@ class EpisodeController extends Controller
      */
     public function edit($id)
     {
+        $getLinkMovie = LinkMovie::orderBy('linkmovie_id', 'DESC')->pluck('linkmovie_title', 'linkmovie_id');
         $listMovie = Movie::orderBy('created_at', 'DESC')->pluck('movie_title', 'movie_id');
         $episode = Episode::where('episode_id', $id)->first();
 
         return view('admin.episode.create', [
             'listMovie' => $listMovie,
             'episode' => $episode,
+            'getLinkMovie' => $getLinkMovie,
         ]);
     }
 
@@ -97,12 +106,20 @@ class EpisodeController extends Controller
     public function update(Request $request, $id)
     {
         $data = $request->all();
-        $episode = [
-            'episode_link' => $data['link'],
-            'movie_id' => $data['movie_id'],
-            'episode' => $data['episode'],
-        ];
-        Episode::where('episode_id', $id)->update($episode);
+        $validation = $request->validate([
+            'link' => 'required',
+            'episode' => 'required',
+        ], [
+            'link.required' => 'Chưa nhập link',
+            'episode.required' => 'Chưa nhập tập phim',
+        ]);
+        $episode = Episode::find($id);
+        $episode->episode_link = $data['link'];
+        $episode->movie_id = $data['movie_id'];
+        $episode->episode = $data['episode'];
+        $episode->server = $data['linkserver'];
+        $episode->save();
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect('/add-episode/' . $data['movie_id']);
     }
 
@@ -115,6 +132,7 @@ class EpisodeController extends Controller
     public function destroy($id)
     {
         Episode::where('episode_id', $id)->delete();
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
         return redirect('/add-episode/' . $id);
     }
 
@@ -139,6 +157,7 @@ class EpisodeController extends Controller
 
     public function addEpisode($id)
     {
+        $getLinkMovie = LinkMovie::orderBy('linkmovie_id', 'DESC')->pluck('linkmovie_title', 'linkmovie_id');
         $getMovie = Movie::where('movie_id', $id)->first();
         $getListEpisode = Episode::with('movie')
             ->where('movie_id', $id)
@@ -147,6 +166,7 @@ class EpisodeController extends Controller
         return view('admin.episode.addepisode', [
             'listEpisode' => $getListEpisode,
             'getMovie' => $getMovie,
+            'getLinkMovie' => $getLinkMovie,
         ]);
     }
 }

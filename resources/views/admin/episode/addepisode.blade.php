@@ -38,6 +38,10 @@
                         {!! Form::selectRange('episode', 1, $getMovie->sotap, $getMovie->sotap, ['class'=>'form-control']) !!}
                     </div>
                     @endif
+                    <div class="form-group">
+                        {!! Form::label('linkserver', 'Server phim', []) !!}
+                        {!! Form::select('linkserver', $getLinkMovie, '', ['class' => 'form-control']) !!}
+                    </div>
                     @if (!isset($movie))
                     <div class="text-center">
                         {!! Form::submit('Thêm dữ liệu',['class'=>'btn btn-success']) !!}
@@ -63,6 +67,7 @@
                 <th>Hình ảnh phim</th>
                 <th>Tập phim </th>
                 <th>Link phim</th>
+                <th>Server</th>
                 <th>Quản lý</th>
 
             </tr>
@@ -75,6 +80,13 @@
                 <td><img width="70%" src="{{asset($episode->movie->movie_image)}}"></td>
                 <td class="text-center">{{$episode->episode}}</td>
                 <td>{!! $episode->episode_link !!}</td>
+                <td>
+                    @foreach ($getLinkMovie as $key => $linkmovie)
+                        @if($episode->server == $key)
+                            {{ $linkmovie }}
+                        @endif
+                    @endforeach
+                </td>
                 <td width="15%">
                     {!! Form::open(['route' => ['episode.destroy', $episode->episode_id], 'method'=>'DELETE','onsubmit' =>'return confirm("Bạn có chắc muốn xóa?")']) !!}
                     {!! Form::submit('Xoá',['class'=>'btn btn-danger'],[]) !!}

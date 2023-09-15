@@ -6,8 +6,10 @@ use App\Models\Category;
 use App\Models\Country;
 use App\Models\Episode;
 use App\Models\Genre;
+use App\Models\LinkMovie;
 use App\Models\Move_Genre;
 use App\Models\Movie;
+use App\Models\Movie_Category;
 use App\Models\Rating;
 use App\Models\Info;
 use Illuminate\Http\Request;
@@ -22,9 +24,12 @@ class LayoutController extends Controller
         $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
         $getMovieCategory = Category::with('movie')
             ->where('category_status', 1)
-            ->orderBy('created_at', 'ASC')
+            ->orderBy('category_position', 'ASC')
             ->take(10)
-            ->get();
+            ->get()->map(function ($query) {
+                $query->setRelation('movie', $query->movie->take(16));
+                return $query;
+            });
         $getMovieHot = Movie::withCount('episode')
             ->where('movie_hot', 1)
             ->where('movie_status', 1)
@@ -45,8 +50,13 @@ class LayoutController extends Controller
         $metaTitle = $getCategory->category_title;
         $metaDescription = $getCategory->category_description;
         $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
+        $getMovieCategory = Movie_Category::where('category_id', $getCategory->category_id)->get();
+        $listCategory = [];
+        foreach ($getMovieCategory as $movieCategory) {
+            $listCategory[] = $movieCategory->movie_id;
+        }
         $getMovie = Movie::withCount('episode')
-            ->where('category_id', $getCategory['category_id'])
+            ->whereIn('category_id', $listCategory)
             ->where('movie_status', 1)
             ->orderBy('created_at', 'DESC')
             ->paginate(40);
@@ -61,7 +71,7 @@ class LayoutController extends Controller
 
     public function movie($slug)
     {
-        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'country')
+        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'country', 'movie_category')
             ->where('movie_slug', $slug)
             ->where('movie_status', 1)
             ->first();
@@ -161,9 +171,9 @@ class LayoutController extends Controller
         return view('layouts.page.episode');
     }
 
-    public function watch($slug, $ep)
+    public function watch($slug, $ep, $active = null)
     {
-        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'country', 'episode')
+        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'movie_category', 'country', 'episode')
             ->where('movie_slug', $slug)
             ->where('movie_status', 1)
             ->first();
@@ -179,6 +189,12 @@ class LayoutController extends Controller
         $getEpisode = Episode::where('movie_id', $getMovie->movie_id)
             ->where('episode', $episode)
             ->first();
+        $getlistEpisode = Episode::where('movie_id', $getMovie->movie_id)
+            ->get()
+            ->unique('server');
+        $getlisteachEpisode = Episode::where('movie_id', $getMovie->movie_id)
+            ->orderBy('episode', 'ASC')
+            ->get();
         $listMovieRelate = Movie::query()
             ->join('genre', 'movie.genre_id', 'genre.genre_id')
             ->join('category', 'movie.category_id', 'category.category_id')
@@ -187,14 +203,20 @@ class LayoutController extends Controller
             ->whereNotIn('movie.movie_slug', [$slug])
             ->where('movie.movie_status', 1)
             ->get();
+        $getlinkServer = LinkMovie::orderBy('linkmovie_id', 'DESC')->get();
+
         return view('layouts.page.watch', [
             'getMovie' => $getMovie,
             'getEpisode' => $getEpisode,
+            'getlistEpisode' => $getlistEpisode,
             'ep' => $episode,
             'listMovieRelate' => $listMovieRelate,
             'metaTitle' => $metaTitle,
             'metaDescription' => $metaDescription,
             'metaImage' => $metaImage,
+            'getlinkServer' => $getlinkServer,
+            'getlisteachEpisode' => $getlisteachEpisode,
+            'activeServer' => $active,
         ]);
     }
 
@@ -311,7 +333,7 @@ class LayoutController extends Controller
                 ->orderBy('created_at', 'DESC')
                 ->paginate(40);
             $metaTitle = 'Tìm kiếm phim: ' . $_GET['keyMovie'];
-            $metaDescription = 'Phim hay '.  $_GET['keyMovie'];
+            $metaDescription = 'Phim hay ' . $_GET['keyMovie'];
             $metaImage = 'uploads/movie/64eb19ebbae51-logo.webp';
             return view('layouts.page.search', [
                 'getMovie' => $getMovie,
@@ -328,6 +350,9 @@ class LayoutController extends Controller
     public function findMovie(Request $request)
     {
         $data = $request->all();
+        $metaTitle = 'Lọc phim';
+        $metaDescription = 'lọc phim theo thể loại';
+        $metaImage = '';
         $movie = Movie::withCount('episode');
         if ($data['order'] == '' && $data['genre'] == '' && $data['country'] == '' && $data['year'] == '') {
             return redirect()->back();
@@ -339,10 +364,21 @@ class LayoutController extends Controller
         if ($data['year'])
             $movie = $movie->where('movie_year', $data['year']);
         if ($data['order'])
-            $movie = $movie->orderBy('movie_title', 'ASC');
-        $movie = $movie->orderBy('created_at', 'DESC')->paginate(40);
+            $movie = $movie->orderBy($data['order'], 'DESC');
+        $movie = $movie->with('movie_genre');
+        $listMovie = array();
+        foreach ($movie as $mov) {
+            foreach ($mov->movie_genre as $movie_gen) {
+                $listMovie = $movie->whereIn('genre_id', [$movie_gen->genre_id]);
+            }
+        }
+        $listMovie = $movie->paginate(40);
+
         return view('layouts.page.filter', [
-            'getMovie' => $movie,
+            'getMovie' => $listMovie,
+            'metaTitle' => $metaTitle,
+            'metaDescription' => $metaDescription,
+            'metaImage' => $metaImage,
         ]);
     }
 }

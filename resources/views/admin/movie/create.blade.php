@@ -61,12 +61,21 @@
                         {!! Form::textarea('tags', isset($movie) ? $movie->movie_tags : '', ['style' => 'resize:none','class'=>'form-control', 'placeholder' =>'Nhập dữ liệu']) !!}
                     </div>
                     <div class="form-group">
-                        {!! Form::label('category', 'Danh mục', []) !!}
-                        {!! Form::select('category', $listCategory, isset($movie) ? $movie->category_id : '', ['class' => 'form-control']) !!}
+                        {!! Form::label('category', 'Danh mục', []) !!} </br>
+    
+                        @foreach ($listCategory as $category)
+                        @if (isset($movie))
+                        {!! Form::checkbox('category[]', $category->category_id, isset($getCategoryMovie) && $getCategoryMovie->contains($category->category_id) ? true : false) !!}
+                        @else
+                        {!! Form::checkbox('category[]', $category->category_id, '') !!}
+                        @endif
+                        {!! Form::label('category', $category->category_title) !!}
+                        &nbsp; &nbsp
+                        @endforeach
                     </div>
                     <div class="form-group">
                         {!! Form::label('genre', 'Thể loại', []) !!} </br>
-                        <!-- {!! Form::select('genre', $listGenre, isset($movie) ? $movie->movie_status : '', ['class' => 'form-control']) !!} -->
+                     
                         @foreach ($listGenre as $genre)
                         @if (isset($movie))
                         {!! Form::checkbox('genre[]', $genre->genre_id, isset($getGenreMovie) && $getGenreMovie->contains($genre->genre_id) == $genre->genre_id ? true : false) !!}

@@ -44,7 +44,7 @@
                                 @if($countEpisode > 0)
                                 <div class="bwa-content">
                                     <div class="loader"></div>
-                                    <a href="{{url('/xem-phim/'.$getMovie->movie_slug.'/tap-'.$getFirstEpisode->episode.'.html' )}}" class="bwac-btn">
+                                    <a href="{{url('/xem-phim/'.$getMovie->movie_slug.'/tap-'.$getFirstEpisode->episode.'/server-'.$getMovie->server.'.html' )}}" class="bwac-btn">
                                         <i class="fa fa-play" aria-hidden="true"></i>
                                     </a>
                                 </div>
@@ -100,21 +100,24 @@
                                     <a href="{{route('genre', $genre->genre_slug)}}" rel="category tag">{{$genre->genre_title}},  </a>
                                     @endforeach
                                 </li>
-                                <li class="list-info-group-item"><span>Danh mục phim</span> :
-                                    <a href="" rel="category tag">{{$getMovie->category->category_title}}</a>
+                                <li class="list-info-group-item"><span>Danh mục</span> :
+                                    @foreach($getMovie->movie_category as $category)
+                                    <a href="{{route('category', $category->category_slug)}}" rel="category tag">{{$category->category_title}},  </a>
+                                    @endforeach
                                 </li>
+    
                                 <li class="list-info-group-item"><span>Quốc gia</span> : <a href="" rel="tag">{{$getMovie->country->country_title}}</a></li>
                                 <li class="list-info-group-item"><span>Tập mới</span> :
                                 @if($countEpisode > 0)
                                     @if ($getMovie->movie_about == 'phimbo')
                                         @if(isset($getEpisode))
                                             @foreach ($getEpisode as $episode)
-                                                <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag">Tập {{$episode->episode}}  </a>
+                                                <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'/server-'.$episode->server.'.html' )}}" rel="tag">Tập {{$episode->episode}}  </a>
                                             @endforeach
                                         @endif
                                     @elseif ($getMovie->movie_about == 'phimle')
                                         @foreach($getEpisode as $episode)
-                                            <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'.html' )}}" rel="tag"> {{ $episode->episode }} </a>
+                                            <a href="{{url('/xem-phim/'.$episode->movie->movie_slug.'/tap-'.$episode->episode.'/server-'.$episode->server.'.html' )}}" rel="tag"> {{ $episode->episode }} </a>
                                         @endforeach
                                     @endif
                                 @else

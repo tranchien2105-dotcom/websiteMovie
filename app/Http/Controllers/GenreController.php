@@ -60,7 +60,7 @@ class GenreController extends Controller
             'genre_slug'   => $data['slug']
         ];
         Genre::insert($genre);
-        return redirect()->back();
+        return redirect()->route('genre.index');
     }
 
     /**
@@ -107,7 +107,7 @@ class GenreController extends Controller
             'genre_slug'   => $data['slug'],
         ];
         Genre::where('genre_id', $id)->update($genre);
-        return redirect()->back();
+        return redirect()->route('genre.index');
     }
 
     /**

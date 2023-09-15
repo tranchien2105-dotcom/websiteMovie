@@ -14,7 +14,7 @@ class CategoryController extends Controller
      */
     public function index()
     {
-        $listCategory = Category::all();
+        $listCategory = Category::orderBy('category_position', 'ASC')->get();
         return view('admin.category.list', [
             'listCategory' => $listCategory,
         ]);
@@ -47,7 +47,7 @@ class CategoryController extends Controller
             'description' => 'required',
             'status' => 'required',
             'slug' => 'required'
-        ],[
+        ], [
             'title.required' => 'Chưa nhập tên thể loại',
             'description.required' => 'Chưa nhập miêu tả',
             'status.required' => 'Chưa nhập trạng thái',
@@ -56,8 +56,8 @@ class CategoryController extends Controller
         $category = [
             'category_title' => $data['title'],
             'category_description' => $data['description'],
-            'category_status'   => $data['status'],
-            'category_slug'     => $data['slug'],
+            'category_status' => $data['status'],
+            'category_slug' => $data['slug'],
         ];
         Category::insert($category);
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
@@ -104,12 +104,12 @@ class CategoryController extends Controller
         $category = [
             'category_title' => $data['title'],
             'category_description' => $data['description'],
-            'category_status'   => $data['status'],
-            'category_slug'     => $data['slug'],
+            'category_status' => $data['status'],
+            'category_slug' => $data['slug'],
         ];
         Category::where('category_id', $id)->update($category);
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
-        return redirect()->back();
+        return redirect()->route('category.index');
     }
 
     /**
@@ -122,7 +122,7 @@ class CategoryController extends Controller
     {
         Category::where('category_id', $id)->delete();
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
-        return redirect()->back();
+        return redirect()->route('category.index');
     }
 
     public function sortCategory(Request $request)

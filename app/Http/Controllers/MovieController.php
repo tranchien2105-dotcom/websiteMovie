@@ -8,6 +8,7 @@ use App\Models\Episode;
 use App\Models\Genre;
 use App\Models\Move_Genre;
 use App\Models\Movie;
+use App\Models\Movie_Category;
 use App\Models\Rating;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -33,15 +34,44 @@ class MovieController extends Controller
         File::put($destinationPath . 'movie.json', json_encode($listMovie));
         $listCountry = Country::pluck('country_title', 'country_id');
         $listGenre = Genre::all();
-        $lisCategory = Category::pluck('category_title', 'category_id');
+        $listCategory = Category::pluck('category_title', 'category_id');
         return view('admin.movie.list', [
             'listMovie' => $listMovie,
             'listCountry' => $listCountry,
             'listGenre' => $listGenre,
-            'listCategory' => $lisCategory,
+            'listCategory' => $listCategory,
         ]);
+    }
 
+    public function resortingCategory(Request $request)
+    {
+        $data = $request->all();
+        foreach ($data['arrayId'] as $key => $value) {
+            $getCategory = Category::find($value);
+            $getCategory->category_position = $key;
+            $getCategory->save();
+        }
+    }
 
+    public function resortingMovie(Request $request)
+    {
+        $data = $request->all();
+        foreach ($data['arrayMovie'] as $key => $value) {
+            $getMovie = Movie::find($value);
+            $getMovie->movie_position = $key;
+            $getMovie->save();
+        }
+    }
+
+    public function sortMovie()
+    {
+        $getMovieCategory = Category::with('movie')
+            ->where('category_status', 1)
+            ->orderBy('category_position', 'ASC')
+            ->get();
+        return view('admin.movie.sort', [
+            'getMovieCategory' => $getMovieCategory,
+        ]);
     }
 
     /**
@@ -51,7 +81,7 @@ class MovieController extends Controller
      */
     public function create()
     {
-        $listMovie = Movie::with('category', 'movie_genre', 'country', 'genre')
+        $listMovie = Movie::with('category', 'movie_genre', 'country', 'genre', 'episode')
             ->withCount('episode')
             ->orderBy('created_at', 'DESC')
             ->get();
@@ -62,12 +92,12 @@ class MovieController extends Controller
         File::put($destinationPath . 'movie.json', json_encode($listMovie));
         $listCountry = Country::pluck('country_title', 'country_id');
         $listGenre = Genre::all();
-        $lisCategory = Category::pluck('category_title', 'category_id');
+        $listCategory = Category::all();
         return view('admin.movie.create', [
             'listMovie' => $listMovie,
             'listCountry' => $listCountry,
             'listGenre' => $listGenre,
-            'listCategory' => $lisCategory,
+            'listCategory' => $listCategory,
         ]);
     }
 
@@ -86,7 +116,8 @@ class MovieController extends Controller
             'status' => 'required',
             'slug' => 'required',
             'title_en' => 'required',
-            'time' => 'required'
+            'time' => 'required',
+            'image' => 'required',
         ], [
             'title.required' => 'Chưa nhập tên thể loại',
             'description.required' => 'Chưa nhập miêu tả',
@@ -94,6 +125,7 @@ class MovieController extends Controller
             'slug.required' => 'Chưa nhập slug',
             'title_en.required' => 'Chưa nhập tiêu đề tiếng anh',
             'time.required' => 'Chưa nhập thời lượng phim',
+            'image.required' => 'Chưa nhập hình ảnh',
         ]);
         $movie = [
             'movie_title' => $data['title'],
@@ -112,19 +144,26 @@ class MovieController extends Controller
             'movie_hot' => $data['hot'],
             'genre_id' => $data['genre'][0],
             'country_id' => $data['country'],
-            'category_id' => $data['category'],
+            'category_id' => $data['category'][0],
             'movie_count_views' => rand(100, 99999),
         ];
         $getIdMovie = Movie::insertGetId($movie);
+        Movie::where('movie_id', $getIdMovie)->update(['movie_postion' => $getIdMovie]);
         foreach ($data['genre'] as $value) {
             Move_Genre::insert([
                 'genre_id' => $value,
                 'movie_id' => $getIdMovie
             ]);
         }
+        foreach ($data['category'] as $value) {
+            Movie_Category::insert([
+                'category_id' => $value,
+                'movie_id' => $getIdMovie
+            ]);
+        }
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
 
-        return redirect()->back();
+        return redirect()->route('movie.index');
     }
 
     /**
@@ -146,20 +185,22 @@ class MovieController extends Controller
      */
     public function edit($id)
     {
-        $listMovie = Movie::with('category', 'movie_genre', 'country')
+        $listMovie = Movie::with('category', 'movie_genre', 'country', 'episode')
             ->orderBy('created_at', 'DESC')
             ->get();
         $listCountry = Country::pluck('country_title', 'country_id');
         $listGenre = Genre::all();
-        $lisCategory = Category::pluck('category_title', 'category_id');
+        $lisCategory = Category::all();
         $getMovie = Movie::where('movie_id', $id)->first();
         $getGenreMovie = $getMovie->movie_genre;
+        $getCategoryMovie = $getMovie->movie_category;
         return view('admin.movie.create', [
             'listMovie' => $listMovie,
             'listCountry' => $listCountry,
             'listGenre' => $listGenre,
             'listCategory' => $lisCategory,
             'getGenreMovie' => $getGenreMovie,
+            'getCategoryMovie' => $getCategoryMovie,
             'movie' => $getMovie,
         ]);
     }
@@ -195,22 +236,26 @@ class MovieController extends Controller
         $movie->sotap = $data['sotap'];
         $movie->movie_about = $data['about'];
         $movie->movie_time = $data['time'];
+        $movie->movie_en = $data['title_en'];
         $movie->movie_trailer = $data['trailer'];
         $movie->movie_tags = $data['tags'];
         $movie->movie_hot = $data['hot'];
         $movie->movie_slug = $data['slug'];
         $movie->movie_image = $getFileImage;
         $movie->country_id = $data['country'];
-        $movie->category_id = $data['category'];
         $movie->created_at = Carbon::now('Asia/Ho_Chi_Minh');
         $movie->updated_at = Carbon::now('Asia/Ho_Chi_Minh');
         foreach ($data['genre'] as $value) {
             $movie->genre_id = $value[0];
         }
-        $movie->save();
+        foreach ($data['category'] as $value) {
+            $movie->category_id = $value[0];
+        }
         $movie->movie_genre()->sync($data['genre']);
+        $movie->movie_category()->sync($data['category']);
+        $movie->save();
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
-        return redirect()->back();
+        return redirect()->route('movie.index');
     }
 
     /**
@@ -223,14 +268,14 @@ class MovieController extends Controller
     {
         $getMovie = Movie::where('movie_id', $id)->first();
         $getImageMovie = $getMovie['movie_image'];
-        if ($getImageMovie) {
+        if (file_exists($getImageMovie)) {
             unlink("$getImageMovie");
         }
         Move_Genre::whereIn('movie_id', [$getMovie->movie_id])->delete();
         Episode::whereIn('movie_id', [$getMovie->movie_id])->delete();
         Movie::where('movie_id', $id)->delete();
         toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
-        return redirect()->back();
+        return redirect()->route('movie.index');
     }
 
     public function updateYearMovie(Request $request)
@@ -359,10 +404,18 @@ class MovieController extends Controller
         }
     }
 
-
-
-
-
+    public function watchVideo(Request $request)
+    {
+        $data = $request->all();
+        $getMovie = Movie::find($data['movie_id']);
+        $getVideo = Episode::where('movie_id', $data['movie_id'])
+            ->where('episode_id', $data['episode_id'])
+            ->first();
+        $htmlOutput['video_title'] = $getMovie->movie_title . '-tập ' . $getVideo->episode;
+        $htmlOutput['video_link'] = $getVideo->episode_link;
+        $htmlOutput['video_description'] = $getMovie->movie_description;
+        echo json_encode($htmlOutput);
+    }
 
 
 }

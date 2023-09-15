@@ -16,6 +16,7 @@
         <meta name="keywords"
             content="Glance Design Dashboard Responsive web template, Bootstrap Web Templates, Flat Web Templates, Android Compatible web template, 
       SmartPhone Compatible web template, free WebDesigns for Nokia, Samsung, LG, SonyEricsson, Motorola web design" />
+        <meta name="csrf-token" content="{{ csrf_token() }}">
         <script type="application/x-javascript">
       addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
       
@@ -23,9 +24,11 @@
    </script>
         <!-- Bootstrap Core CSS -->
         <link href="{{ asset('backend/css/bootstrap.css') }}" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="//code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
         <!-- Custom CSS -->
         <link href="{{ asset('backend/css/style.css') }}" rel="stylesheet" type="text/css" />
         <link href="{{ asset('backend/css/font-awesome.css') }}" rel="stylesheet" />
+        <meta name="csrf-token" content="{{ csrf_token() }}">
 
 
         <link href="{{ asset('backend/css/SidebarNav.min.css') }}" media="all" rel="stylesheet" type="text/css">
@@ -45,6 +48,7 @@
         <script src="{{ asset('backend/js/metisMenu.min.js') }}"></script>
         <script src="{{ asset('backend/js/custom.js') }}"></script>
         <link href="{{ asset('backend/css/custom.css') }}" rel="stylesheet" />
+        
         <!--//Metis Menu -->
         <style>
             #chartdiv {
@@ -53,6 +57,62 @@
             }
         </style>
         <link href="//cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" rel="stylesheet" />
+        <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.js"></script>
+        <script>
+            $( function() {
+              $( "#sortable_navbar" ).sortable({
+                placeholder: "ui-state-highlight",
+                update: function(event, ui) {
+                    var arrayId = [];
+                    $('.category_position li').each(function(){
+                        arrayId.push($(this).attr('id'));
+                    })
+                    $.ajax({
+                        url:"{{ route('resortingCategory') }}",
+                        method:"POST",
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        data:{arrayId:arrayId},
+                      
+                        success: function(data) {
+                            alert('Sắp xếp thứ tự thành công');
+                            location.reload();
+                        }
+                    })
+                }
+              });
+              $( "#sortable_navbar" ).disableSelection();
+            } );
+            </script>
+            <script>
+                $( function() {
+                    $(".sortable_movie" ).sortable({
+                        placeholder: "ui-state-highlight",
+                        update: function(event, ui) {
+                            var arrayMovie = [];
+                            $('.movie_position .box_phim').each(function(){
+                                arrayMovie.push($(this).attr('id'));
+                            })
+                            $.ajax({
+                                url:"{{ route('resortingMovie') }}",
+                                method:"POST",
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                data:{arrayMovie:arrayMovie},
+                            
+                                success: function(data) {
+                                    alert('Sắp xếp thứ tự thành công');
+                                    location.reload();
+                                }
+                            })
+                        }
+                    });
+                    $("#sortable_movie" ).disableSelection();
+                });
+                
+            </script>
 
         <!--pie-chart -->
         <!-- index page sales reviews visitors pie chart -->
@@ -132,7 +192,7 @@
                                 </button>
                                 <h1>
                                     <a class="navbar-brand" href="index.html"><span class="fa fa-area-chart"></span>
-                                        Glance<span class="dashboard_text">Design dashboard</span></a>
+                                        Glance<span class="dashboard_text">Trang chủ</span></a>
                                 </h1>
                             </div>
                             <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
@@ -142,11 +202,11 @@
                                         $segment = Request::segment(1);
                                     @endphp
                                     <li class="treeview {{ $segment == 'home' ? 'active' : '' }}">
-                                        <a href="index.html">
+                                        <a href="{{ route('info.create') }}">
                                             <i class="fa fa-dashboard"></i> <span>Thông tin</span>
                                         </a>
                                     </li>
-                                    <li class="treeview {{ $segment == 'home' ? 'category' : '' }}">
+                                    <li class="treeview {{ $segment == 'category' ? 'active' : '' }}">
                                         <a href="">
                                             <i class="fa fa-laptop"></i>
                                             <span>Danh mục phim</span>
@@ -212,8 +272,34 @@
                                                 <a href="{{ route('movie.index') }}"><i class="fa fa-angle-right"></i>
                                                     Liệt kê</a>
                                             </li>
+                                            <li>
+                                                <a href="{{ route('sortMovie') }}"><i class="fa fa-angle-right"></i>
+                                                    Sắp xếp</a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('leechMovie') }}"><i class="fa fa-angle-right"></i>
+                                                    Leech</a>
+                                            </li>
                                         </ul>
                                     </li>
+                                    <li class="treeview {{ $segment == 'linkmovie' ? 'active' : '' }}">
+                                        <a href="">
+                                            <i class="fa fa-link"></i>
+                                            <span>Link phim</span>
+                                            <i class="fa fa-angle-left pull-right"></i>
+                                        </a>
+                                        <ul class="treeview-menu">
+                                            <li>
+                                                <a href="{{ route('linkmovie.create') }}"><i class="fa fa-angle-right"></i>
+                                                    Thêm link phim</a>
+                                            </li>
+                                            <li>
+                                                <a href="{{ route('linkmovie.index') }}"><i class="fa fa-angle-right"></i>
+                                                    Liệt kê</a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                        
                             </div>
                         </nav>
                     </aside>
@@ -266,8 +352,8 @@
                                             alt="" />
                                     </span>
                                     <div class="user-name">
-                                        <p>Admin Name</p>
-                                        <span>Administrator</span>
+                                        <p>{{ Auth::user()->name }}</p>
+                                        <span>Quản lý</span>
                                     </div>
                                     <i class="fa fa-angle-down lnr"></i>
                                     <i class="fa fa-angle-up lnr"></i>
@@ -305,45 +391,56 @@
                     <div class="col-md-3 widget widget1">
                         <div class="r3_counter_box">
                             <i class="pull-left fa fa-dollar icon-rounded"></i>
-                            <div class="stats">
-                                <h5><strong>$452</strong></h5>
-                                <span>Total Revenue</span>
-                            </div>
+                            <a href="{{ route('category.index') }}">
+                                <div class="stats">
+                                    <h5><strong>{{ $countCategory }}</strong></h5>
+                                    <span>Danh mục</span>
+                                </div>
+                            </a>
                         </div>
                     </div>
                     <div class="col-md-3 widget widget1">
                         <div class="r3_counter_box">
                             <i class="pull-left fa fa-laptop user1 icon-rounded"></i>
-                            <div class="stats">
-                                <h5><strong>$1019</strong></h5>
-                                <span>Online Revenue</span>
-                            </div>
+                            <a href="{{ route('genre.index') }}">
+                                <div class="stats">
+                                    <h5><strong>{{ $countGenre }}</strong></h5>
+                                    <span>Thể loại</span>
+                                </div>
+                            </a>
+
                         </div>
                     </div>
                     <div class="col-md-3 widget widget1">
                         <div class="r3_counter_box">
-                            <i class="pull-left fa fa-money user2 icon-rounded"></i>
-                            <div class="stats">
-                                <h5><strong>$1012</strong></h5>
-                                <span>Expenses</span>
-                            </div>
+                            <i class="pull-left fa fa-globe user2 icon-rounded"></i>
+                            <a href="{{ route('country.index') }}">
+                                <div class="stats">
+                                    <h5><strong>{{ $countCountry }}</strong></h5>
+                                    <span>Quốc gia</span>
+                                </div>
+                            </a>
+
                         </div>
                     </div>
                     <div class="col-md-3 widget widget1">
                         <div class="r3_counter_box">
-                            <i class="pull-left fa fa-pie-chart dollar1 icon-rounded"></i>
-                            <div class="stats">
-                                <h5><strong>$450</strong></h5>
-                                <span>Expenditure</span>
-                            </div>
+                            <i class="pull-left fa fa-film dollar1 icon-rounded"></i>
+                            <a href="{{ route('movie.index') }}">
+                                <div class="stats">
+                                    <h5><strong>{{ $countMovie }}</strong></h5>
+                                    <span>Phim</span>
+                                </div>
+                            </a>
+
                         </div>
                     </div>
                     <div class="col-md-3 widget">
                         <div class="r3_counter_box">
                             <i class="pull-left fa fa-users dollar2 icon-rounded"></i>
                             <div class="stats">
-                                <h5><strong>1450</strong></h5>
-                                <span>Total Users</span>
+                                <h5><strong>Đang cập nhật...</strong></h5>
+                                <span>Tổng User</span>
                             </div>
                         </div>
                     </div>
@@ -376,9 +473,36 @@
         </div>
         <!--//footer-->
         </div>
+        // sort jquery ui 
+       
         <!-- new added graphs chart js-->
+        
         <script src="{{ asset('backend/js/Chart.bundle.js') }}"></script>
         <script src="{{ asset('backend/js/utils.js') }}"></script>
+        <script>
+            $('.show-video').click(function() {
+                var movie_id = $(this).data('movie_video_id');
+                var episode_id = $(this).data('episode_id');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('watchVideo') }}",
+                    method: "POST",
+                    dataType: "JSON",
+                    data: {
+                        movie_id: movie_id,
+                        episode_id: episode_id
+                    },
+                    success: function(data) {
+                        $('#video_title').html(data.video_title);
+                        $('#video_link').html(data.video_link);
+                        $('#video_description').html(data.video_description);
+                        $('#video_modal').modal('show');
+                    }
+                })
+            })
+        </script>
         <script>
             var MONTHS = [
                 'January',
@@ -1133,6 +1257,151 @@
         </script>
 
         <script>
+            $('.category_choose').change(function() {
+                var category_id = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('chooseCategory') }}",
+                    method: "GET",
+                    data: {
+                        category_id: category_id,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+            $('.country_choose').change(function() {
+                var country_id = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('chooseCountry') }}",
+                    method: "GET",
+                    data: {
+                        country_id: country_id,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+
+            $('.movie-about').change(function() {
+                var movie_about = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('aboutMovie') }}",
+                    method: "GET",
+                    data: {
+                        movie_about: movie_about,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+            $('.movie_subtitle').change(function() {
+                var movie_about = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('statusMovie') }}",
+                    method: "GET",
+                    data: {
+                        status: status,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+            $('.movie_hot').change(function() {
+                var movie_hot = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('hotMovie') }}",
+                    method: "GET",
+                    data: {
+                        movie_hot: movie_hot,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+            $('.movie_subtitle').change(function() {
+                var movie_subtitle = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('subtitleMovie') }}",
+                    method: "GET",
+                    data: {
+                        movie_subtitle: movie_subtitle,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+
+            $('.movie_resolution').change(function() {
+                var movie_resolution = $(this).val();
+                var movie_id = $(this).attr('id');
+                $.ajax({
+                    url: "{{ route('resolutionMovie') }}",
+                    method: "GET",
+                    data: {
+                        movie_resolution: movie_resolution,
+                        movie_id: movie_id,
+                    },
+                    success: function(data) {
+                        alert("Thay đổi thành công");
+                        location.reload();
+                    }
+                })
+            })
+
+            $(document).on('change', '.image-movie', function() {
+                var movie_id = $(this).data('movie_id');
+                var files = $('#file-' + movie_id)[0].files;
+                var image = document.getElementById('file-'+ movie_id).files[0];
+                var form_data = new FormData();
+                form_data.append("file", document.getElementById('file-'+ movie_id).files[0]);
+                form_data.append("movie_id", movie_id);
+                $.ajax({
+                    url:"{{ route('updateImageMovie') }}",
+                    method:"POST",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data:form_data,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function(data) {
+                        location.reload();
+                    }
+                })
+
+            })
+
             $('.select-year').change(function() {
                 let year = $(this).find(':selected').val();
                 let idMovie = $(this).attr('id');
@@ -1170,6 +1439,48 @@
                 })
             })
         </script>
+        <script>
+            $('.leenchDetail').click(function(){
+                let slug = $(this).data('movie_slug');
+                $.ajax({
+                    url: "{{ route('detailLeechMovieModal') }}",
+                    method: "POST",
+                    dataType: "JSON",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: {
+                        slug:slug,
+                    },
+                    success: function(data) {
+                       $('#content-title').html(data.content_title);
+                       $('#content-detail').html(data.content_detail);
+
+                    }
+                })
+            })    
+            $('.leenchEpisodeMovie').click(function(){
+                let slug = $(this).data('movie_slug');
+                $.ajax({
+                    url: "{{ route('addLeechMovieModal') }}",
+                    method: "POST",
+                    dataType: "JSON",
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    data: {
+                        slug:slug,
+                    },
+                    success: function(data) {
+                       $('#content-title-episode').html(data.content_title_episode);
+                       $('#content-detail-episode').html(data.content_detail_episode);
+                    }
+                })
+                
+            })    
+
+            
+        </script>
 
         <script>
             $('#sort-table-category').sortable({
@@ -1190,6 +1501,7 @@
                         },
                         success: function(data) {
                             alert("Đổi vị trí thành công");
+                            location.reload();
                         }
                     })
                 }
@@ -1228,6 +1540,8 @@
                 document.getElementById('convert_slug').value = slug;
             }
         </script>
+        
+
 
     </body>
 

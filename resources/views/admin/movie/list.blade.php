@@ -2,6 +2,26 @@
 @section('content')
 
 <div class="content mt-3" style="margin:5px; overflow-x:auto;">
+      <!-- Modal -->
+      <div class="modal fade" id="video_modal" tabindex="-1" role="dialog" aria-labelledby="exampleModalCenterTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="video_title"></h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <p id="video_description"></p>
+              <p id="video_link"></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" data-dismiss="modal">Đóng</button>
+            </div>
+          </div>
+        </div>
+      </div>
     <table class="table" id="myTable">
         <thead>
             <tr>
@@ -31,8 +51,13 @@
                 <th>{{$index}}</th>
                 <td style="width:7%">{{$movies->movie_title}}</td>
                 <td><img width="150px" src="{{asset($movies->movie_image)}}">
-                    <input style="width:100%" data-movie_id= "{{$movies->movie_id }}" id="file-{{$movies->movie_id}}" type="file" name="imageMovie" class="mt-2 form-control-file image-movie" accept="image/*">
-                    <a href="{{route('addEpisode',[$movies->movie_id])}}" class="btn btn-success mt-2">Thêm tập</a> 
+                    <input style="width:100%; margin-top:5px" data-movie_id= "{{$movies->movie_id }}" id="file-{{$movies->movie_id}}" type="file" name="imageMovie" class="mt-2 form-control-file image-movie" accept="image/*">
+                    <a style="margin-top:5px; width:100%;" href="{{route('addEpisode',[$movies->movie_id])}}" class="btn btn-success mt-2">Thêm tập</a> 
+                    @foreach($movies->episode as $key => $ep)
+                        <a style="cursor:pointer;" class="show-video" data-movie_video_id="{{ $ep->movie_id }}" data-episode_id="{{ $ep->episode_id }}"><span style="margin-top:5px" class="badge badge-danger">{{$ep->episode}}</span></a>
+                     @endforeach
+                    
+                    
                 </td>
                 <td class="col-sm-1">
                     @php

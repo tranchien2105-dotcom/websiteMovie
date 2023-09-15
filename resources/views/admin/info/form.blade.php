@@ -2,7 +2,7 @@
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
-        <div class="col-md-8">
+        <div class="col-md-12">
             <div class="card">
                 <div class="card-header"> Thông tin website </div>
                 @if ($errors->any())
@@ -37,7 +37,7 @@
                         {!! Form::text('copyright', isset($info) ? $info->info_copyright : '',['class'=>'form-control', 'placeholder' =>'Nhập dữ liệu']) !!}
                     </div>
                     <div class="form-group">
-                        {!! Form::label('email', 'Bản quyền', []) !!}
+                        {!! Form::label('email', 'Email liên hệ', []) !!}
                         {!! Form::text('email', isset($info) ? $info->info_email : '',['class'=>'form-control', 'placeholder' =>'Nhập dữ liệu']) !!}
                     </div>
 

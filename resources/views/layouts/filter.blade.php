@@ -4,10 +4,10 @@
                             <div class="form-group">
                                 <select class="form-control" name="order" id="">
                                     <option value="" seleted>-- Sắp xếp -- </option>
-                                    <option value="date">Ngày đăng</option>
-                                    <option value="year">Năm sản xuất</option>
-                                    <option value="nameAtoZ">Tên phim</option>
-                                    <option value="view">Lượt xem</option>
+                                    <option value="created_at">Ngày đăng</option>
+                                    <option value="created_at">Năm sản xuất</option>
+                                    <option value="movie_title">Tên phim</option>
+                                    <option value="movie_count_views">Lượt xem</option>
                                 </select>
                             </div>
                         </div>

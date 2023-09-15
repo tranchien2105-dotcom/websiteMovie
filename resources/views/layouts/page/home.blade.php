@@ -71,7 +71,7 @@
                 </a>
             </div>
             <div id="halim-advanced-widget-2-ajax-box" class="halim_box">
-                @foreach ($category->movie as $cate)
+                @foreach ($category->movie->sortBy('movie_position') as $cate)
                 <article class="col-md-3 col-sm-3 col-xs-6 thumb grid-item post-37606">
                     <div class="halim-item">
                         <a class="halim-thumb" href="{{route('movie',$cate->movie_slug)}}">

@@ -9,4 +9,5 @@ class Move_Genre extends Model
 {
     use HasFactory;
     public $table = "movie_genre";
+    public $timestamps = false;
 }

@@ -66,7 +66,7 @@ class CountryController extends Controller
             'country_slug'     => $data['slug'],
         ];
         Country::insert($country);
-        return redirect()->back();
+        return redirect()->route('country.index');
     }
 
     /**
@@ -113,7 +113,7 @@ class CountryController extends Controller
             'country_slug'     => $data['slug'],
         ];
         Country::where('country_id', $id)->update($country);
-        return redirect()->back();
+        return redirect()->route('country.index');
     }
 
     /**
@@ -125,6 +125,6 @@ class CountryController extends Controller
     public function destroy($id)
     {
         Country::where('country_id', $id)->delete();
-        return redirect()->back();
+        return redirect()->route('country.index');
     }
 }

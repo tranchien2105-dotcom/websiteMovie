@@ -10,6 +10,7 @@ class Movie extends Model
     use HasFactory;
     public $table = "movie";
     protected $primaryKey = 'movie_id';
+  
 
     public function category()
     {
@@ -28,6 +29,12 @@ class Movie extends Model
     {
         return $this->belongsToMany(Genre::class, 'movie_genre', 'movie_id', 'genre_id');
     }
+
+    public function movie_category()
+    {
+        return $this->belongsToMany(Category::class, 'movie_category', 'movie_id', 'category_id');
+    }
+
 
     public function episode()
     {

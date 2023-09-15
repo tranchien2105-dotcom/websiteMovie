@@ -51,7 +51,18 @@
                                @endfor
                             </ul>
                         </li>
-                
+                        <li class="mega dropdown">
+                            <a title="Đăng nhập" href="#" data-toggle="dropdown" class="dropdown-toggle" aria-haspopup="true">Tài khoản: @if(Auth::user()) : {{ Auth::user()->name}} <span class="caret"></span>@endif</a>
+                            <ul role="menu" class=" dropdown-menu">
+                                @if(!Auth::user())
+                                <li class="current-menu-item"><a href="{{ route('redirectToGoogle') }}" title="Đăng nhập Google" href="">Google</a></li>
+                                <li class="current-menu-item"><a href="{{ route('redirectToFacebook') }}" title="Đăng nhập Facebook" href="">Facebook</a></li>
+                                @else
+                                <li class="current-menu-item"><a href="{{ route('logoutHome') }}" title="Đăng xuất Facebook" href="">Đăng xuất</a></li>
+                                @endif
+                            </ul>
+                        </li>
+                       
                     </ul>
                 </div>
                
