@@ -9,10 +9,10 @@
                     <span class="icon-bar"></span>
                 </button>
                 <button type="button" class="navbar-toggle collapsed pull-right expand-search-form" data-toggle="collapse" data-target="#search-form" aria-expanded="false">
-                    <span class="hl-search" aria-hidden="true"></span>
+                    <i class="fa fa-search" aria-hidden="true"></i>
                 </button>
                 <button type="button" class="navbar-toggle collapsed pull-right get-bookmark-on-mobile">
-                    Bookmarks<i class="hl-bookmark" aria-hidden="true"></i>
+                    Bookmarks<i class="" aria-hidden="true"></i>
                     <span class="count">0</span>
                 </button>
                 <button type="button" class="navbar-toggle collapsed pull-right get-locphim-on-mobile">

@@ -14,12 +14,12 @@ function getMenuTopSidebar($name)
     $listHotSideBar = Movie::where('movie_hot', 1)
         ->where('movie_status', 1)
         ->orderBy('created_at', 'DESC')
-        ->take(10)
+        ->take(4)
         ->get();
     $listTrailerSideBar = Movie::where('movie_resolution', 5)
         ->where('movie_status', 1)
         ->orderBy('created_at', 'DESC')
-        ->take(10)
+        ->take(3)
         ->get();
     if ($name == 'category') {
         return $listCategory;

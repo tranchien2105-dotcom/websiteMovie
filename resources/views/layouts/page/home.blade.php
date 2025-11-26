@@ -59,9 +59,9 @@
         </section>
         <div class="clearfix"></div>
     </div>
-    <main id="main-contents" class="col-xs-12 col-sm-12 col-md-8">
+    <main id="main-contents" class="col-xs-12 col-sm-12 col-md-8" style="height: 100rem">
         @foreach ($getMovie as $category)
-        <section id="halim-advanced-widget-2">
+        <section id="halim-advanced-widget-2" >
             <div class="section-heading">
                 <a href="{{route('category', $category->category_slug)}}" title="{{$category->category_title}}">
                     <span class="h-text">{{$category->category_title}}</span>
@@ -86,10 +86,13 @@
                                 Cam
                                 @elseif ($cate->movie_resolution == 4)
                                 FullHD
-                                @elseif ($movies->movie_resolution == 5)
+                                @elseif ($cate->movie_resolution == 5)
                                 Trailer
                                 @endif</span><span class="episode"><i class="fa fa-play" aria-hidden="true"></i>
-                                {{$movies->episode_count}} / {{$movies->sotap}} |
+                                <?php   
+                                    $countEpisodeMovie = app\Models\Episode::where('movie_id', $cate->movie_id)->count();
+                                    echo $countEpisodeMovie;
+                                    ?> / {{$cate->sotap}} |
                                 @if ($cate->movie_subtitle == 1)
                                 Phụ đề
                                 @if ($cate->movie_season != 0)

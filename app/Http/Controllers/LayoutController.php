@@ -13,6 +13,7 @@ use App\Models\Movie_Category;
 use App\Models\Rating;
 use App\Models\Info;
 use Illuminate\Http\Request;
+use Http;
 
 class LayoutController extends Controller
 {
@@ -53,7 +54,7 @@ class LayoutController extends Controller
         $getMovieCategory = Movie_Category::where('category_id', $getCategory->category_id)->get();
         $listCategory = [];
         foreach ($getMovieCategory as $movieCategory) {
-            $listCategory[] = $movieCategory->movie_id;
+            $listCategory[] = $movieCategory->category_id;
         }
         $getMovie = Movie::withCount('episode')
             ->whereIn('category_id', $listCategory)
@@ -190,11 +191,13 @@ class LayoutController extends Controller
             ->where('episode', $episode)
             ->first();
         $getlistEpisode = Episode::where('movie_id', $getMovie->movie_id)
+            ->orderBy('episode_id', 'ASC')
             ->get()
             ->unique('server');
         $getlisteachEpisode = Episode::where('movie_id', $getMovie->movie_id)
-            ->orderBy('episode', 'ASC')
+            ->orderBy('episode_id', 'ASC')
             ->get();
+        
         $listMovieRelate = Movie::query()
             ->join('genre', 'movie.genre_id', 'genre.genre_id')
             ->join('category', 'movie.category_id', 'category.category_id')
@@ -382,3 +385,4 @@ class LayoutController extends Controller
         ]);
     }
 }
+

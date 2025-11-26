@@ -53,6 +53,11 @@
                 <td><img width="150px" src="{{asset($movies->movie_image)}}">
                     <input style="width:100%; margin-top:5px" data-movie_id= "{{$movies->movie_id }}" id="file-{{$movies->movie_id}}" type="file" name="imageMovie" class="mt-2 form-control-file image-movie" accept="image/*">
                     <a style="margin-top:5px; width:100%;" href="{{route('addEpisode',[$movies->movie_id])}}" class="btn btn-success mt-2">Thêm tập</a> 
+                    <form action="{{ route('leechEpisodeStore', $movies->movie_slug) }}" method="POST">
+                        @csrf
+                        <input style="margin-top:5px; width:100%;" class="btn btn-info" type="submit" value="Thêm tập OPhim" class="btn btn-success">
+                    </form>
+                    
                     @foreach($movies->episode as $key => $ep)
                         <a style="cursor:pointer;" class="show-video" data-movie_video_id="{{ $ep->movie_id }}" data-episode_id="{{ $ep->episode_id }}"><span style="margin-top:5px" class="badge badge-danger">{{$ep->episode}}</span></a>
                      @endforeach
@@ -139,7 +144,7 @@
                 <td style="text-align:center">
                     {!! Form::open(['route' => ['movie.destroy', $movies->movie_id], 'method'=>'DELETE','onsubmit' =>'return confirm("Bạn có chắc muốn xóa?")']) !!}
                     {!! Form::submit('Xoá',['class'=>'btn btn-danger'],[]) !!}
-                    <a href="{{route('movie.edit', $movies->movie_id)}}" class="btn btn-info">Sửa</a>
+                    <a style="margin-top:5px" href="{{route('movie.edit', $movies->movie_id)}}" class="btn btn-info">Sửa</a>
                     {!! Form::close() !!}
                 </td>
             </tr>

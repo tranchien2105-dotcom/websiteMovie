@@ -40,10 +40,73 @@ class LeechController extends Controller
 
     }
 
+    public function addBySlug()
+    {
+        return view('admin.movie.createbyslug');
+    }
+    public function storeBySlug(Request $request)
+    {
+        $getMovie = Movie::where('movie_slug', $request->slug)->first();
+        if ($getMovie) {
+            toastr()->warning('Đã có phim không thể thêm', 'Thất bại', ['timeOut' => 5000]);
+            return redirect()->route('movie.index');
+        }
+        $response = Http::get("https://ophim1.com/phim/" . $request->slug)->json();
+        if (empty($response['movie'])) {
+            toastr()->warning('Không thấy trong OPhim', 'Thất bại', ['timeOut' => 5000]);
+            return redirect()->back();
+        }
+        $getMovie[] = $response['movie'];
+        $movie = new Movie();
+        foreach ($getMovie as $data) {
+            $movie->movie_title = $data['name'];
+            $movie->movie_en = $data['origin_name'];
+            $movie->movie_description = $data['content'];
+            $movie->movie_resolution = 0;
+            $movie->movie_subtitle = 0;
+            $movie->sotap = $data['episode_total'];
+            $movie->movie_tags = $data['name'] . ',' . $data['slug'];
+            $movie->movie_slug = $data['slug'];
+            $movie->movie_trailer = $data['trailer_url'];
+            $movie->movie_hot = 1;
+            $movie->movie_status = 1;
+            $category = Category::orderBy('category_id', 'DESC')->first();
+            $movie->category_id = $category->category_id;
+            $movie->movie_about = 'phimle';
+            $country = Country::orderBy('country_id', 'DESC')->first();
+            $movie->country_id = $country->country_id;
+            $movie->movie_time = $data['time'];
+            $movie->created_at = Carbon::now('Asia/Ho_Chi_Minh');
+            $movie->updated_at = Carbon::now('Asia/Ho_Chi_Minh');
+            $movie->movie_image = $data['thumb_url'];
+            $genre = Genre::orderBy('genre_id', 'DESC')->first();
+            $movie->genre_id = $genre->genre_id;
+            $movie->movie_year = $data['year'];
+            $movie->movie_count_views = rand(100, 99999);
+            $movie->save();
+            $getMovie = Movie::where('movie_id', $movie->movie_id)->update(['movie_position' => $movie->movie_id]);
+            $movie->movie_genre()->attach($genre);
+        }
+        toastr()->success('Thực hiện thành công', 'Thành công', ['timeOut' => 5000]);
+        return redirect()->route('movie.index');
+    }
+
     public function storeLeechEpisode(Request $request, $slug)
     {
         $getMovie = Movie::where('movie_slug', $slug)->first();
+        $checkEpisodeMovie = Episode::where('movie_id', $getMovie->movie_id)->get();
+        if (empty($getMovie)) {
+            toastr()->warning('Chưa có phim', 'Thất bại', ['timeOut' => 5000]);
+            return redirect()->route('movie.index');
+        }
         $response = Http::get("https://ophim1.com/phim/$slug")->json();
+        if (empty($response['movie'])) {
+            toastr()->warning('Không thấy trong OPhim', 'Thất bại', ['timeOut' => 5000]);
+            return redirect()->route('movie.index');
+        }
+        if (!empty($checkEpisodeMovie)) {
+            Episode::where('movie_id', $getMovie->movie_id)->delete();
+        }
         foreach ($response['episodes'] as $res) {
             foreach ($res['server_data'] as $keyData => $resData) {
                 $episode = new Episode();
@@ -113,33 +176,34 @@ class LeechController extends Controller
         echo json_encode($output);
     }
 
-    public function addLeechMovieModal(Request $request) {
+    public function addLeechMovieModal(Request $request)
+    {
         $slug = $request->slug;
         $resp = Http::get('https://ophim1.com/phim/' . $slug)->json();
         $resp_array[] = $resp['movie'];
         $output['content_title_episode'] = '<h3 style="text-align: center;text-transform: uppercase;">' . $resp['movie']['name'] . '</h3>';
-        $output['content_detail_episode']= '
+        $output['content_detail_episode'] = '
             <div class="row">
                 <div class="col-md-6">
                 Phụ đề';
 
-                foreach($resp['episodes'] as $key => $res){
-                    foreach($res['server_data'] as $key => $server1){
-                        $output['content_detail_episode'].= '<p> Tập: '. $server1['name'].'</p>
-                        <p><input type="text" class="form-control" value="'.$server1['link_embed'].'"></p>
+        foreach ($resp['episodes'] as $key => $res) {
+            foreach ($res['server_data'] as $key => $server1) {
+                $output['content_detail_episode'] .= '<p> Tập: ' . $server1['name'] . '</p>
+                        <p><input type="text" class="form-control" value="' . $server1['link_embed'] . '"></p>
                         <button style="margin-top:5px;" class="btn btn-default btn-sm">Thêm tập</button>
                         ';
-                    }
-                    $output['content_detail_episode'].= '</div>';
-                    $output['content_detail_episode'].= '<div class="col-md-6">Thuyết minh';
+            }
+            $output['content_detail_episode'] .= '</div>';
+            $output['content_detail_episode'] .= '<div class="col-md-6">Thuyết minh';
 
-                    foreach($res['server_data'] as $key => $server2){
-                        $output['content_detail_episode'].= '<p> Tập: '. $server2['name'].'</p>
-                        <p><input type="text" class="form-control" value="'.$server1['link_embed'].'"></p>
+            foreach ($res['server_data'] as $key => $server2) {
+                $output['content_detail_episode'] .= '<p> Tập: ' . $server2['name'] . '</p>
+                        <p><input type="text" class="form-control" value="' . $server1['link_embed'] . '"></p>
                         <button style="margin-top:5px;" class="btn btn-default btn-sm">Thêm tập</button>';
-                    }
-                    $output['content_detail_episode'] .='</div>';
-                }
+            }
+            $output['content_detail_episode'] .= '</div>';
+        }
         ;
         echo json_encode($output);
     }

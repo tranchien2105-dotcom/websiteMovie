@@ -10,7 +10,6 @@
     <meta name="DC.language" scheme="utf-8" content="vi" />
     <meta name="language" content="Việt Nam">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    
 
 
     <link rel="shortcut icon" href="{{ asset("$getInfor->info_logo")}}" type="image/x-icon" />

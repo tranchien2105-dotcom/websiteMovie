@@ -29,14 +29,14 @@
             <div class="clearfix wrap-content">
 
                 <div class="halim-movie-wrapper">
-                    <div class="title-block">
+                    {{-- <div class="title-block">
                         <div id="bookmark" class="bookmark-img-animation primary_ribbon" data-id="38424">
                             <div class="halim-pulse-ring"></div>
                         </div>
                         <div class="title-wrapper" style="font-weight: bold;">
                             Bookmark
                         </div>
-                    </div>
+                    </div> --}}
                     <div class="movie_info col-xs-12">
                         <div class="movie-poster col-md-3">
                             <img class="movie-thumb" src="{{asset($getMovie->movie_image)}}" alt="{{$getMovie->movie_title}}">
@@ -168,7 +168,7 @@
                     <div class="video-item halim-entry-box">
                         <article id="" class="item-content">
                             Phim <a href="https://phimhay.co/goa-phu-den-38424/">{{$getMovie->movie_title}}</a> - 2021 - Mỹ:
-                            <p>{{$getMovie->movie_description}}</p>
+                            <p>{!! $getMovie->movie_description !!}</p>
                         </article>
                     </div>
                 </div>

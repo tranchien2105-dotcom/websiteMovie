@@ -60,13 +60,13 @@
                 <div class="clearfix"></div>
                 <div class="clearfix"></div>
                 <div class="title-block">
-                    <a href="javascript:;" data-toggle="tooltip" title="Add to bookmark">
+                    {{-- <a href="javascript:;" data-toggle="tooltip" title="Add to bookmark">
                         <div id="bookmark" class="bookmark-img-animation primary_ribbon" data-id="37976">
                             <div class="halim-pulse-ring"></div>
                         </div>
-                    </a>
+                    </a> --}}
                     <div class="title-wrapper-xem full">
-                        <h1 class="entry-title"><a href="" title="{{$getMovie->movie_title}}" class="tl">{{$getMovie->movie_title}}</a></h1>
+                        <h2 class="entry-title"><a href="" title="{{$getMovie->movie_title}}" class="tl">{{$getMovie->movie_title}}</a></h2>
                     </div>
                 </div>
                 <div class="entry-content htmlwrap clearfix collapse" id="expand-post-content">

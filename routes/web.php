@@ -11,9 +11,9 @@ use App\Http\Controllers\LinkMovieController;
 use App\Http\Controllers\LoginFacebookController;
 use App\Http\Controllers\LoginGoogleController;
 use App\Http\Controllers\MovieController;
+use App\Http\Controllers\WeatherController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
-
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +26,13 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+Route::get('language/{locale}', function($location) {
+    if(!in_array($location,['en','vi'])){
+        abort(404);
+    }
+    session()->put('locale', $location);
+    return redirect()->back();
+});
 Route::get('/', [LayoutController::class, 'home'])->name('layout');
 Route::get('/phim/{slug}.html', [LayoutController::class, 'movie'])->name('movie');
 Route::get('/danh-muc/{slug}.html', [LayoutController::class, 'category'])->name('category');
@@ -88,9 +95,17 @@ Route::get('leech-movie', [LeechController::class, 'leechMovie'])->name('leechMo
 Route::get('chi-tiet-phim/{slug}', [LeechController::class, 'detailMovie'])->name('detailMovie');
 Route::get('tap-phim/{slug}', [LeechController::class, 'episodeMovie'])->name('episodeMovie');
 Route::post('them-phim/{slug}', [LeechController::class, 'store'])->name('leechStoreMovie');
+Route::post('them-phim-bang-slug', [LeechController::class, 'storeBySlug'])->name('createMovieBySlug');
+Route::get('form-them-phim-bang-slug', [LeechController::class, 'addBySlug'])->name('addBySlug');
+
 Route::post('them-tap-phim/{slug}', [LeechController::class, 'storeLeechEpisode'])->name('leechEpisodeStore');
 Route::post('chi-tiet-leech-phim-modal', [LeechController::class, 'detailLeechMovieModal'])->name('detailLeechMovieModal');
 Route::post('them-leech-phim-modal', [LeechController::class, 'addLeechMovieModal'])->name('addLeechMovieModal');
+
+
+// Weather
+Route::get('/search-weather', [WeatherController::class, 'searchWeather'])->name('searchWeather');
+Route::get('/return-api', [WeatherController::class, 'returnAPI'])->name('returnAPI');
 
 
 

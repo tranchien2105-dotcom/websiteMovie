@@ -13,7 +13,7 @@
             <div class="ajax"></div>
         </div>
     </div>
-    <main id="main-contents" class="col-xs-12 col-sm-12 col-md-8">
+    <main id="main-contents" class="col-xs-12 col-sm-12 col-md-8" style="height: 80rem">
         <section>
             <div class="section-bar clearfix">
                 <h1 class="section-title"><span>{{$getCategory->category_title}}</span></h1>
@@ -72,6 +72,9 @@
             </div>
         </section>
     </main>
+    
     @include('layouts.sidebar')
+    
+    
 </div>
 @endsection

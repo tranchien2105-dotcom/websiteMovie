@@ -191,7 +191,7 @@
                                     <span class="icon-bar"></span>
                                 </button>
                                 <h1>
-                                    <a class="navbar-brand" href="index.html"><span class="fa fa-area-chart"></span>
+                                    <a class="navbar-brand" href="{{ route('layout') }}"><span class="fa fa-area-chart"></span>
                                         Glance<span class="dashboard_text">Trang chủ</span></a>
                                 </h1>
                             </div>
@@ -265,19 +265,28 @@
                                         </a>
                                         <ul class="treeview-menu">
                                             <li>
-                                                <a href="{{ route('movie.create') }}"><i class="fa fa-angle-right"></i>
-                                                    Thêm phim</a>
+                                                <a href="">
+                                                    <span>Thêm phim</span>
+                                                    <i class="fa fa-angle-left pull-right"></i>
+                                                </a>
+                                                <ul class="treeview-menu">
+                                                    <li> <a href="{{ route('movie.create') }}"></i>
+                                                    Thêm phim</a></li>
+                                                    <li> <a href="{{ route('addBySlug') }}"></i>
+                                                    Thêm phim bằng slug </a></li>
+                                                </ul>
+                                               
                                             </li>
                                             <li>
-                                                <a href="{{ route('movie.index') }}"><i class="fa fa-angle-right"></i>
+                                                <a href="{{ route('movie.index') }}"></i>
                                                     Liệt kê</a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('sortMovie') }}"><i class="fa fa-angle-right"></i>
+                                                <a href="{{ route('sortMovie') }}"></i>
                                                     Sắp xếp</a>
                                             </li>
                                             <li>
-                                                <a href="{{ route('leechMovie') }}"><i class="fa fa-angle-right"></i>
+                                                <a href="{{ route('leechMovie') }}">
                                                     Leech</a>
                                             </li>
                                         </ul>

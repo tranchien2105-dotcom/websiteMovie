@@ -45,7 +45,7 @@
                         <td>{{ $response['movie']['episode_total'] }}</td>
                         <td>{{ $res['server_name'] }}</td>
                         <td>
-                            <form action="{{ route('leechEpisodeStore', $response['movie']['slug'])}}" method="POST">
+                            <form action="{{ route('leechEpisodeStore', $response['movie']['slug'])}}" method="PUT">
                                 @csrf
                                 <input type="submit" value="Thêm tập" class="btn btn-success">
                             </form>
