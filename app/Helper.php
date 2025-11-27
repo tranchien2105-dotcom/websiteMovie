@@ -1,6 +1,5 @@
 <?php
 
-use Illuminate\Support\Facades\Storage;
 use App\Models\Category;
 use App\Models\Country;
 use App\Models\Genre;
@@ -9,8 +8,8 @@ use App\Models\Movie;
 function getMenuTopSidebar($name)
 {
     $listCategory = Category::where('category_status', 1)->orderBy('category_position', 'ASC')->get();
-    $listGenre    = Genre::where('genre_status', 1)->orderBy('genre_id', 'DESC')->get();
-    $listCountry  = Country::where('country_status', 1)->orderBy('country_id', 'DESC')->get();
+    $listGenre = Genre::where('genre_status', 1)->orderBy('genre_id', 'DESC')->get();
+    $listCountry = Country::where('country_status', 1)->orderBy('country_id', 'DESC')->get();
     $listHotSideBar = Movie::where('movie_hot', 1)
         ->where('movie_status', 1)
         ->orderBy('created_at', 'DESC')

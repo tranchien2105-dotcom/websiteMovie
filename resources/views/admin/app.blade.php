@@ -1,9 +1,4 @@
-<!--
-   Auth  : W3layouts
-   Author URL: http://w3layouts.com
-   License: Creative Commons Attribution 3.0 Unported
-   Lice  e URL: http://creativecommons.org/licenses/by/3.0/
-   -->
+
 <!DOCTYPE html>
 <htm>
 
@@ -186,7 +181,7 @@
                                 <button type="button" class="navbar-toggle collapsed" data-toggle="collapse"
                                     data-target=".collapse" aria-expanded="false">
                                     <span class="sr-only">Toggle navigation</span>
-                                    <span class="icon-bar"></span>
+                                    <span class="icon-bar"></span>  
                                     <span class="icon-bar"></span>
                                     <span class="icon-bar"></span>
                                 </button>
@@ -326,31 +321,13 @@
                 <!--toggle button end-->
                 <div class="profile_details_left">
                     <!--notifications of menu start -->
-                    <ul class="nofitications-dropdown">
-                        <li class="dropdown head-dpdn">
-                            <a href="#" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false"><i
-                                    class="fa fa-tasks"></i><span class="badge blue1">8</span></a>
-                        </li>
-                    </ul>
                     <div class="clearfix"></div>
                 </div>
                 <!--notification menu end -->
                 <div class="clearfix"></div>
             </div>
             <div class="header-right">
-                <!--search-box-->
-                <div class="search-box">
-                    <form class="input">
-                        <input class="sb-search-input input__field--madoka" placeholder="Search..." type="search"
-                            id="input-31" />
-                        <label class="input__label" for="input-31">
-                            <svg class="graphic" width="100%" height="100%" viewBox="0 0 404 77"
-                                preserveAspectRatio="none">
-                                <path d="m0,0l404,0l0,77l-404,0l0,-77z" />
-                            </svg>
-                        </label>
-                    </form>
-                </div>
+            
                 <!--//end-search-box-->
                 <div class="profile_details">
                     <ul>
@@ -396,72 +373,9 @@
         </div>
         <div id="page-wrapper">
             <div class="main-page">
-                <div class="col_3">
-                    <div class="col-md-3 widget widget1">
-                        <div class="r3_counter_box">
-                            <i class="pull-left fa fa-dollar icon-rounded"></i>
-                            <a href="{{ route('category.index') }}">
-                                <div class="stats">
-                                    <h5><strong>{{ $countCategory }}</strong></h5>
-                                    <span>Danh mục</span>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="col-md-3 widget widget1">
-                        <div class="r3_counter_box">
-                            <i class="pull-left fa fa-laptop user1 icon-rounded"></i>
-                            <a href="{{ route('genre.index') }}">
-                                <div class="stats">
-                                    <h5><strong>{{ $countGenre }}</strong></h5>
-                                    <span>Thể loại</span>
-                                </div>
-                            </a>
-
-                        </div>
-                    </div>
-                    <div class="col-md-3 widget widget1">
-                        <div class="r3_counter_box">
-                            <i class="pull-left fa fa-globe user2 icon-rounded"></i>
-                            <a href="{{ route('country.index') }}">
-                                <div class="stats">
-                                    <h5><strong>{{ $countCountry }}</strong></h5>
-                                    <span>Quốc gia</span>
-                                </div>
-                            </a>
-
-                        </div>
-                    </div>
-                    <div class="col-md-3 widget widget1">
-                        <div class="r3_counter_box">
-                            <i class="pull-left fa fa-film dollar1 icon-rounded"></i>
-                            <a href="{{ route('movie.index') }}">
-                                <div class="stats">
-                                    <h5><strong>{{ $countMovie }}</strong></h5>
-                                    <span>Phim</span>
-                                </div>
-                            </a>
-
-                        </div>
-                    </div>
-                    <div class="col-md-3 widget">
-                        <div class="r3_counter_box">
-                            <i class="pull-left fa fa-users dollar2 icon-rounded"></i>
-                            <div class="stats">
-                                <h5><strong>Đang cập nhật...</strong></h5>
-                                <span>Tổng User</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-
-
+            
                 <div class="form-grids row form-grids-right">
                     <div class="widget-shadow" data-example-id="basic-forms">
-                        <div class="form-title">
-                            <h4>Bảng dữ liệu:</h4>
-                        </div>
                         <div class="form-body">
 
                             @yield('content')

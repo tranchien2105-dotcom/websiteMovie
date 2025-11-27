@@ -8,17 +8,19 @@ use App\Models\Episode;
 use App\Models\Genre;
 use App\Models\LinkMovie;
 use App\Models\Movie;
-use Http;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Http;
 
 class LeechController extends Controller
 {
     public function leechMovie()
     {
-        $response = Http::get("https://ophim1.com/danh-sach/phim-moi-cap-nhat?page=1")->json();
+        $response = Http::get("https://ophim1.com/v1/api/danh-sach/phim-bo-dang-chieu?limit=500")->json();
+        $pathImage = 'https://img.ophim.live/uploads/movies/';
         return view('admin.leech.list', [
             'response' => $response,
+            'pathImage' => $pathImage,
         ]);
     }
 

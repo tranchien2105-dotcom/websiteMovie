@@ -15,16 +15,16 @@
     <link rel="shortcut icon" href="{{ asset("$getInfor->info_logo")}}" type="image/x-icon" />
     <meta name="revisit-after" content="1 days" />
     <meta name='robots' content='index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
-    <title>{{ $metaTitle }}</title>
-    <meta name="description" content="{{ $metaDescription }}" />
+    <title>{{ $metaTitle ?? '' }}</title>
+    <meta name="description" content="{{ $metaDescription ?? '' }}" />
     <link rel="canonical" href="{{ Request::url() }}">
     <link rel="next" href="" />
     <meta property="og:locale" content="vi_VN" />
-    <meta property="og:title" content="{{ $metaTitle }}" />
-    <meta property="og:description" content="{{ $metaDescription }}" />
+    <meta property="og:title" content="{{ $metaTitle ?? '' }}" />
+    <meta property="og:description" content="{{ $metaDescription ?? '' }}" />
     <meta property="og:url" content="{{ Request::url() }}" />
-    <meta property="og:site_name" content="{{ $metaTitle }}" />
-    <meta property="og:image" content="{{url($metaImage)}}" />
+    <meta property="og:site_name" content="{{ $metaTitle ?? '' }}" />
+    <meta property="og:image" content="{{url($metaImage ?? '')}}" />
     @include('layouts.css')
 </head>
 

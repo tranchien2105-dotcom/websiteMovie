@@ -12,6 +12,8 @@ use App\Models\Movie;
 use App\Models\Movie_Category;
 use App\Models\Rating;
 use App\Models\Info;
+use Exception;
+use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\Request;
 use Http;
 
@@ -172,56 +174,74 @@ class LayoutController extends Controller
         return view('layouts.page.episode');
     }
 
-    public function watch($slug, $ep, $active = null)
+    public function watch($slug, $ep = null, $active = null)
     {
-        $getMovie = Movie::with('category', 'genre', 'movie_genre', 'movie_category', 'country', 'episode')
-            ->where('movie_slug', $slug)
-            ->where('movie_status', 1)
-            ->first();
-        $metaTitle = 'Xem phim: ' . $getMovie->movie_title;
-        $metaDescription = $getMovie->movie_description;
-        $metaImage = $getMovie->movie_image;
-        if (isset($ep)) {
-            $episode = $ep;
-            $episode = substr($ep, 4, 20);
-        } else {
-            $episode = 1;
-        }
-        $getEpisode = Episode::where('movie_id', $getMovie->movie_id)
-            ->where('episode', $episode)
-            ->first();
-        $getlistEpisode = Episode::where('movie_id', $getMovie->movie_id)
-            ->orderBy('episode_id', 'ASC')
-            ->get()
-            ->unique('server');
-        $getlisteachEpisode = Episode::where('movie_id', $getMovie->movie_id)
-            ->orderBy('episode_id', 'ASC')
-            ->get();
+        try {
         
-        $listMovieRelate = Movie::query()
-            ->join('genre', 'movie.genre_id', 'genre.genre_id')
-            ->join('category', 'movie.category_id', 'category.category_id')
-            ->join('country', 'movie.country_id', 'country.country_id')
-            ->where('movie.category_id', $getMovie['category_id'])
-            ->whereNotIn('movie.movie_slug', [$slug])
-            ->where('movie.movie_status', 1)
-            ->get();
-        $getlinkServer = LinkMovie::orderBy('linkmovie_id', 'DESC')->get();
+            $getMovie = Movie::with('category', 'genre', 'movie_genre', 'movie_category', 'country', 'episode')
+                ->where('movie_slug', $slug)
+                ->where('movie_status', 1)
+                ->first();
+    
+            if (!$getMovie) {
+                return view('layouts.page.watch')->with('error', 'Không tìm thấy phim! Lỗi vui chọn phim khác');
+            }
+            
+            $metaTitle = 'Xem phim: ' . $getMovie->movie_title;
+            $metaDescription = $getMovie->movie_description;
+            $metaImage = $getMovie->movie_image;
 
-        return view('layouts.page.watch', [
-            'getMovie' => $getMovie,
-            'getEpisode' => $getEpisode,
-            'getlistEpisode' => $getlistEpisode,
-            'ep' => $episode,
-            'listMovieRelate' => $listMovieRelate,
-            'metaTitle' => $metaTitle,
-            'metaDescription' => $metaDescription,
-            'metaImage' => $metaImage,
-            'getlinkServer' => $getlinkServer,
-            'getlisteachEpisode' => $getlisteachEpisode,
-            'activeServer' => $active,
-        ]);
+            $episode = 1;
+            if ($ep) {
+                $episode = substr($ep, 4); // giả sử $ep = "tap-1"
+            }
+
+            $getEpisode = Episode::where('movie_id', $getMovie->movie_id)
+                ->where('episode', $episode)
+                ->first();
+
+            if (!$getEpisode) {
+                return view('layouts.page.watch')->with('error', 'Không tìm thấy tập phim này!');
+            }
+
+            $getlistEpisode = Episode::where('movie_id', $getMovie->movie_id)
+                ->orderBy('episode_id', 'ASC')
+                ->get()
+                ->unique('server');
+
+            $getlisteachEpisode = Episode::where('movie_id', $getMovie->movie_id)
+                ->orderBy('episode_id', 'ASC')
+                ->get();
+
+            $listMovieRelate = Movie::query()
+                ->join('genre', 'movie.genre_id', 'genre.genre_id')
+                ->join('category', 'movie.category_id', 'category.category_id')
+                ->join('country', 'movie.country_id', 'country.country_id')
+                ->where('movie.category_id', $getMovie['category_id'])
+                ->whereNotIn('movie.movie_slug', [$slug])
+                ->where('movie.movie_status', 1)
+                ->get();
+
+            $getlinkServer = LinkMovie::orderBy('linkmovie_id', 'DESC')->get();
+
+            return view('layouts.page.watch', [
+                'getMovie' => $getMovie,
+                'getEpisode' => $getEpisode,
+                'getlistEpisode' => $getlistEpisode,
+                'getlisteachEpisode' => $getlisteachEpisode,
+                'ep' => $episode,
+                'listMovieRelate' => $listMovieRelate,
+                'metaTitle' => $metaTitle,
+                'metaDescription' => $metaDescription,
+                'metaImage' => $metaImage,
+                'getlinkServer' => $getlinkServer,
+                'activeServer' => $active,
+            ]);
+        } catch (Exception $e) {
+            return view('layouts.page.watch')->with('error', 'Đã xảy ra lỗi, vui lòng thử lại sau!');
+        }
     }
+
 
     public function yearMovie($year)
     {

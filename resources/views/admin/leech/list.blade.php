@@ -59,13 +59,13 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($response['items'] as $index => $res)
+                @foreach ($response['data']['items'] as $index => $res)
                     <tr>
                         <th scope="row">{{ $index }}</th>
                         <td>{{ $res['name'] }}</td>
                         <td>{{ $res['origin_name'] }}</td>
-                        <td><img width="150px" src="{{ $response['pathImage'] . $res['thumb_url'] }}"></td>
-                        <td><img width="150px" src="{{ $response['pathImage'] . $res['poster_url'] }}"></td>
+                        <td><img width="150px" src="{{ $pathImage . $res['thumb_url'] }}"></td>
+                        <td><img width="150px" src="{{ $pathImage . $res['poster_url'] }}"></td>
                         <td>{{ $res['slug'] }}</td>
                         <td>{{ $res['_id'] }}</td>
                         <td>{{ $res['year'] }}</td>
